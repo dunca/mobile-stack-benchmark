@@ -1,0 +1,29 @@
+name: PushBenchKmpCompose
+options:
+  bundleIdPrefix: com.pushbench
+  deploymentTarget:
+    iOS: "16.4"
+targets:
+  PushBenchKmpCompose:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: PushBench KMP Compose
+        CADisableMinimumFrameDurationOnPhone: true
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.pushbench.kmp
+        CODE_SIGN_STYLE: Automatic
+        OTHER_LDFLAGS:
+          - "$(inherited)"
+          - "-ObjC"
+    dependencies:
+      - framework: ../shared/build/bin/iosArm64/releaseFramework/Shared.framework
+        embed: false

@@ -1,0 +1,43 @@
+# OS & Editors
+.DS_Store
+**/.idea/
+**/*.iml
+**/.vscode/
+
+# Build Outputs & Artifacts
+**/build/
+ios-ipas/
+*.apk
+*.aab
+*.ipa
+*.dSYM/
+*.trace/
+*.log
+
+# Machine-Local & Generated Configs
+**/local.properties
+**/Generated.xcconfig
+**/flutter_export_environment.sh
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Flutter.podspec
+**/.cxx/
+**/.flutter-plugins-dependencies
+**/.flutter-plugins
+**/.xcode.env.local
+**/DerivedData/
+**/xcuserdata/
+kmp_demo/iosSwiftUiApp/*.xcodeproj/
+kmp_demo/iosComposeApp/*.xcodeproj/
+kmp_demo/iosSwiftUiApp/Info.plist
+kmp_demo/iosComposeApp/Info.plist
+
+# Dependencies & Caches
+**/node_modules/
+**/Pods/
+**/.gradle/
+**/.dart_tool/
+**/.kotlin/
+**/.expo/
+*.jks
+*.keystore
+!**/debug.keystore

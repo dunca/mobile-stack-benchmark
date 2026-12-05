@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="425" viewBox="0 0 960 425" role="img" aria-label="Release Binary Size Comparison (Lower is Better)">
+  <rect x="0" y="0" width="960" height="425" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="38" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="19" font-weight="700" fill="#0f172a">Release Binary Size Comparison (Lower is Better)</text>
+  <text x="932" y="36" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Tested 2026-12-05</text>
+  <text x="28" y="59" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#64748b">Minimal E2EE push client (AES-256-GCM, HTTP/WS, Secure Storage, Notifications) - Release R8 / AOT / Hermes</text>
+  <line x1="28" y1="73" x2="932" y2="73" stroke="#f1f5f9" stroke-width="1.5"/>
+  <text x="28" y="104" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1e293b">Android Release APK (arm64-v8a)</text>
+  <text x="28" y="121" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">Parentheses show universal multi-ABI APK (MB)</text>
+  <line x1="140.0" y1="134" x2="140.0" y2="314" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="140.0" y="330" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">0</text>
+  <line x1="190.8" y1="134" x2="190.8" y2="314" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="190.8" y="330" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">6</text>
+  <line x1="241.5" y1="134" x2="241.5" y2="314" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="241.5" y="330" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">12</text>
+  <line x1="292.2" y1="134" x2="292.2" y2="314" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="292.2" y="330" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">18</text>
+  <line x1="343.0" y1="134" x2="343.0" y2="314" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="343.0" y="330" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">24</text>
+  <text x="132" y="157" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">KMP (Compose)</text>
+  <rect x="140" y="142" width="10.7" height="22" rx="5" fill="#6366f1"/>
+  <text x="157.7" y="157" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">1.26 MB (univ 1.26)</text>
+  <text x="132" y="203" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">Flutter</text>
+  <rect x="140" y="188" width="134.7" height="22" rx="5" fill="#ef4444"/>
+  <text x="281.7" y="203" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">15.9 MB (univ 45.2)</text>
+  <text x="132" y="249" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">RN Bare</text>
+  <rect x="140" y="234" width="137.1" height="22" rx="5" fill="#10b981"/>
+  <text x="284.1" y="249" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">16.2 MB (univ 52.7)</text>
+  <text x="132" y="295" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">RN Expo</text>
+  <rect x="140" y="280" width="181.9" height="22" rx="5" fill="#f59e0b"/>
+  <text x="328.9" y="295" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">21.5 MB (univ 67.4)</text>
+  <line x1="480" y1="92" x2="480" y2="398" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="502" y="104" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1e293b">iOS Release .ipa (arm64, compressed)</text>
+  <text x="502" y="121" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#64748b">Parentheses show uncompressed .app bundle (MB)</text>
+  <line x1="614.0" y1="134" x2="614.0" y2="360" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="614.0" y="376" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">0</text>
+  <line x1="664.8" y1="134" x2="664.8" y2="360" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="664.8" y="376" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">3</text>
+  <line x1="715.5" y1="134" x2="715.5" y2="360" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="715.5" y="376" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">6</text>
+  <line x1="766.2" y1="134" x2="766.2" y2="360" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="766.2" y="376" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">9</text>
+  <line x1="817.0" y1="134" x2="817.0" y2="360" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="817.0" y="376" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">12</text>
+  <text x="606" y="157" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">KMP + SwiftUI</text>
+  <rect x="614" y="142" width="38.4" height="22" rx="5" fill="#0ea5e9"/>
+  <text x="659.4" y="157" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">2.27 MB (.app 9.2)</text>
+  <text x="606" y="203" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">RN Bare</text>
+  <rect x="614" y="188" width="104.4" height="22" rx="5" fill="#10b981"/>
+  <text x="725.4" y="203" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">6.17 MB (.app 22.0)</text>
+  <text x="606" y="249" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">Flutter</text>
+  <rect x="614" y="234" width="110.3" height="22" rx="5" fill="#ef4444"/>
+  <text x="731.3" y="249" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">6.52 MB (.app 15.3)</text>
+  <text x="606" y="295" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">RN Expo</text>
+  <rect x="614" y="280" width="165.1" height="22" rx="5" fill="#f59e0b"/>
+  <text x="786.1" y="295" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">9.76 MB (.app 32.2)</text>
+  <text x="606" y="341" text-anchor="end" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#334155">KMP + Compose</text>
+  <rect x="614" y="326" width="171.4" height="22" rx="5" fill="#6366f1"/>
+  <text x="792.4" y="341" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">10.13 MB (.app 33.4)</text>
+</svg>
