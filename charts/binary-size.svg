@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="480" viewBox="0 0 1080 480" role="img" aria-label="Release Binary Size Comparison (Lower is Better)">
   <defs>
     <linearGradient id="grad_kmp_swiftui" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#0284c7"/>
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
     </linearGradient>
     <linearGradient id="grad_kmp_compose" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#a78bfa"/>
@@ -17,12 +17,12 @@
       <stop offset="100%" stop-color="#d97706"/>
     </linearGradient>
     <linearGradient id="grad_flutter" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#fb7185"/>
-      <stop offset="100%" stop-color="#e11d48"/>
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
     </linearGradient>
     <linearGradient id="area_flutter" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#fb7185" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="#fb7185" stop-opacity="0.0"/>
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
     </linearGradient>
     <linearGradient id="area_kmp_compose" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.18"/>
@@ -33,7 +33,7 @@
   <text x="28" y="38" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">Release Binary Size Comparison (Lower is Better)</text>
   <rect x="924" y="18" width="128" height="24" rx="12" fill="#172554" stroke="#1d4ed8" stroke-width="1"/>
   <text x="988.0" y="34" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#93c5fd">Tested 2026-12-05</text>
-  <text x="28" y="60" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">Full parity 5-row layout  |  AES-256-GCM + HTTP/WS + Secure Storage + Notifications (R8 / AOT / Hermes)</text>
+  <text x="28" y="60" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">Canonical 5-row parity  |  AES-256-GCM + HTTP/WS + Secure Storage + Local Notifications (R8 / AOT / Hermes)</text>
   <line x1="28" y1="74" x2="1052" y2="74" stroke="#1e293b" stroke-width="1.2"/>
   <rect x="24" y="90" width="506" height="366" rx="11" fill="#111a2e" stroke="#23324d" stroke-width="1.2"/>
   <g transform="translate(40.0,102.0) scale(0.7500)">
@@ -45,63 +45,76 @@
   </g>
   <text x="64" y="116" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#f8fafc">Android Release APK (arm64-v8a)</text>
   <text x="42" y="134" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">R8 + shrinkResources · multipliers vs. KMP (1.26 MB)</text>
-  <line x1="190.0" y1="150" x2="190.0" y2="388" stroke="#1e293b" stroke-width="1"/>
-  <text x="190.0" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">0</text>
-  <line x1="228.5" y1="150" x2="228.5" y2="388" stroke="#1e293b" stroke-width="1"/>
-  <text x="228.5" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">6</text>
-  <line x1="267.0" y1="150" x2="267.0" y2="388" stroke="#1e293b" stroke-width="1"/>
-  <text x="267.0" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">12</text>
-  <line x1="305.5" y1="150" x2="305.5" y2="388" stroke="#1e293b" stroke-width="1"/>
-  <text x="305.5" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">18</text>
+  <line x1="202.0" y1="150" x2="202.0" y2="388" stroke="#1e293b" stroke-width="1"/>
+  <text x="202.0" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">0</text>
+  <line x1="237.5" y1="150" x2="237.5" y2="388" stroke="#1e293b" stroke-width="1"/>
+  <text x="237.5" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">6</text>
+  <line x1="273.0" y1="150" x2="273.0" y2="388" stroke="#1e293b" stroke-width="1"/>
+  <text x="273.0" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">12</text>
+  <line x1="308.5" y1="150" x2="308.5" y2="388" stroke="#1e293b" stroke-width="1"/>
+  <text x="308.5" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">18</text>
   <line x1="344.0" y1="150" x2="344.0" y2="388" stroke="#1e293b" stroke-width="1"/>
   <text x="344.0" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">24</text>
-  <g transform="translate(40.0,159.0) scale(0.7500)">
-    <rect x="1" y="1" width="22" height="22" rx="6" fill="#0c192c" stroke="#38bdf8" stroke-width="1.2"/>
-    <path d="M17.8 6.0 C19.0 8.9 18.5 12.3 16.5 14.5 C17.6 15.6 18.3 16.8 18.4 17.9 C16.8 17.1 15.1 16.9 13.5 17.5 C10.6 18.6 7.0 17.4 4.8 14.7 C6.9 15.8 9.4 15.9 11.4 14.9 C9.3 13.4 7.4 11.2 6.2 8.6 C8.2 10.4 10.5 11.8 12.7 12.6 C10.9 10.5 9.5 8.0 8.9 5.3 C10.9 7.6 13.3 9.6 15.6 10.8 C16.7 9.3 17.4 7.6 17.8 6.0 Z" fill="#38bdf8"/>
+  <g transform="translate(40.0,161.0) scale(0.5833)">
+    <polygon points="3.5,3.5 20.5,3.5 12.0,12.0 20.5,20.5 3.5,20.5" fill="#7f52ff"/>
+    <polygon points="3.5,3.5 12.4,3.5 3.5,12.4" fill="#c4b5fd"/>
+    <polygon points="3.5,12.4 12.0,12.0 20.5,20.5 3.5,20.5" fill="#6d28d9"/>
   </g>
-  <text x="64" y="172" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#94a3b8">KMP + SwiftUI</text>
-  <rect x="190" y="158" width="154.0" height="20" rx="5" fill="#0f172a" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,3"/>
-  <text x="267.0" y="171.5" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-style="italic" fill="#64748b">iOS native only · shares :cryptoCore</text>
-  <g transform="translate(40.0,207.0) scale(0.7500)">
-    <rect x="1" y="1" width="22" height="22" rx="6" fill="#171130" stroke="#a78bfa" stroke-width="1.2"/>
-    <polygon points="6.2,6.0 18.0,6.0 12.1,12.0 18.0,18.0 6.2,18.0" fill="#a78bfa"/>
-    <polygon points="6.2,6.0 12.5,6.0 6.2,12.3" fill="#ddd6fe"/>
-    <polygon points="6.2,12.3 12.1,12.0 18.0,18.0 6.2,18.0" fill="#7c3aed"/>
+  <g transform="translate(57.0,161.0) scale(0.5833)">
+    <path d="M19.8 4.6 C21.5 8.5 20.8 13.1 18.1 16.0 C19.5 17.4 20.4 19.0 20.5 20.5 C18.4 19.4 16.1 19.1 13.9 19.9 C10.0 21.4 5.2 19.8 2.3 16.2 C5.1 17.7 8.4 17.8 11.1 16.5 C8.3 14.5 5.8 11.5 4.2 8.1 C6.8 10.5 9.9 12.3 12.8 13.4 C10.4 10.6 8.6 7.3 7.8 3.7 C10.5 6.8 13.7 9.4 16.7 11.0 C18.2 9.0 19.2 6.8 19.8 4.6 Z" fill="#f97316"/>
   </g>
-  <text x="64" y="220" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">KMP + Compose MP</text>
-  <rect x="190" y="206" width="154.0" height="20" rx="5" fill="#0f172a"/>
-  <rect x="190" y="206" width="8.1" height="20" rx="5" fill="url(#grad_kmp_compose)"/>
-  <text x="206.1" y="220" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7">1.26 MB (univ 1.26)</text>
-  <rect x="337.6" y="208.0" width="38" height="16" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="0.9"/>
-  <text x="356.6" y="219.5" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#6ee7b7">BEST</text>
-  <g transform="translate(40.0,255.0) scale(0.7500)">
-    <rect x="1" y="1" width="22" height="22" rx="6" fill="#071f19" stroke="#34d399" stroke-width="1.2"/>
-    <circle cx="12" cy="12" r="1.65" fill="#34d399"/>
-    <ellipse cx="12" cy="12" rx="7.6" ry="2.8" fill="none" stroke="#34d399" stroke-width="1.35"/>
-    <ellipse cx="12" cy="12" rx="7.6" ry="2.8" fill="none" stroke="#34d399" stroke-width="1.35" transform="rotate(60 12 12)"/>
-    <ellipse cx="12" cy="12" rx="7.6" ry="2.8" fill="none" stroke="#34d399" stroke-width="1.35" transform="rotate(120 12 12)"/>
+  <text x="77" y="172" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#94a3b8">KMP + SwiftUI</text>
+  <rect x="202" y="158" width="142.0" height="20" rx="5" fill="#0f172a" stroke="#1e293b" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="273.0" y="171.5" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-style="italic" fill="#64748b">Not applicable on Android</text>
+  <g transform="translate(40.0,209.0) scale(0.5833)">
+    <polygon points="3.5,3.5 20.5,3.5 12.0,12.0 20.5,20.5 3.5,20.5" fill="#7f52ff"/>
+    <polygon points="3.5,3.5 12.4,3.5 3.5,12.4" fill="#c4b5fd"/>
+    <polygon points="3.5,12.4 12.0,12.0 20.5,20.5 3.5,20.5" fill="#6d28d9"/>
   </g>
-  <text x="64" y="268" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">RN Bare</text>
-  <rect x="190" y="254" width="154.0" height="20" rx="5" fill="#0f172a"/>
-  <rect x="190" y="254" width="104.0" height="20" rx="5" fill="url(#grad_rn_bare)"/>
-  <text x="302.0" y="268" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7">16.2 MB (univ 52.7) · 12.9×</text>
-  <g transform="translate(40.0,303.0) scale(0.7500)">
-    <rect x="1" y="1" width="22" height="22" rx="6" fill="#211605" stroke="#fbbf24" stroke-width="1.2"/>
-    <path d="M12.0 5.3 C11.3 5.3 10.7 5.7 10.2 6.6 L5.2 16.4 C4.7 17.4 5.4 18.4 6.5 18.4 C7.2 18.4 7.8 18.0 8.2 17.2 L12.0 9.6 L15.8 17.2 C16.2 18.0 16.8 18.4 17.5 18.4 C18.6 18.4 19.3 17.4 18.8 16.4 L13.8 6.6 C13.3 5.7 12.7 5.3 12.0 5.3 Z" fill="#fbbf24"/>
+  <g transform="translate(57.0,209.0) scale(0.5833)">
+    <polygon points="12.0,2.2 20.5,7.1 20.5,16.9 12.0,21.8 3.5,16.9 3.5,7.1" fill="#4285f4"/>
+    <polygon points="12.0,2.2 20.5,7.1 20.5,16.9 12.0,12.0" fill="#3ddc84"/>
+    <polygon points="12.0,12.0 20.5,16.9 12.0,21.8 3.5,16.9" fill="#0ea5e9"/>
+    <polygon points="12.0,7.2 16.2,9.6 16.2,14.4 12.0,16.8 7.8,14.4 7.8,9.6" fill="#111a2e"/>
+    <circle cx="12.0" cy="12.0" r="2.2" fill="#38bdf8"/>
   </g>
-  <text x="64" y="316" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">RN Expo</text>
-  <rect x="190" y="302" width="154.0" height="20" rx="5" fill="#0f172a"/>
-  <rect x="190" y="302" width="138.0" height="20" rx="5" fill="url(#grad_rn_expo)"/>
-  <text x="336.0" y="316" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fcd34d">21.5 MB (univ 67.4) · 17.1×</text>
-  <g transform="translate(40.0,351.0) scale(0.7500)">
-    <rect x="1" y="1" width="22" height="22" rx="6" fill="#240b15" stroke="#fb7185" stroke-width="1.2"/>
-    <polygon points="13.1,4.8 5.8,12.1 8.1,14.4 17.7,4.8" fill="#fda4af"/>
-    <polygon points="13.1,11.2 9.2,15.1 13.1,19.0 17.7,19.0 13.8,15.1 17.7,11.2" fill="#fb7185"/>
+  <text x="77" y="220" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">KMP + Compose MP</text>
+  <rect x="202" y="206" width="142.0" height="20" rx="5" fill="#0f172a"/>
+  <rect x="202" y="206" width="7.5" height="20" rx="5" fill="url(#grad_kmp_compose)"/>
+  <text x="217.5" y="220" paint-order="stroke" stroke="#111a2e" stroke-width="5" stroke-linejoin="round" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7">1.26 MB (univ 1.26)</text>
+  <rect x="349.0" y="208.0" width="38" height="16" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="0.9"/>
+  <text x="368.0" y="219.5" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#6ee7b7">BEST</text>
+  <g transform="translate(40.0,257.0) scale(0.5833)">
+    <circle cx="12" cy="12" r="2.1" fill="#61dafb"/>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.5" fill="none" stroke="#61dafb" stroke-width="1.5"/>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.5" fill="none" stroke="#61dafb" stroke-width="1.5" transform="rotate(60 12 12)"/>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.5" fill="none" stroke="#61dafb" stroke-width="1.5" transform="rotate(120 12 12)"/>
   </g>
-  <text x="64" y="364" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">Flutter</text>
-  <rect x="190" y="350" width="154.0" height="20" rx="5" fill="#0f172a"/>
-  <rect x="190" y="350" width="102.2" height="20" rx="5" fill="url(#grad_flutter)"/>
-  <text x="300.2" y="364" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fda4af">15.9 MB (univ 45.2) · 12.6×</text>
+  <text x="77" y="268" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">RN Bare</text>
+  <rect x="202" y="254" width="142.0" height="20" rx="5" fill="#0f172a"/>
+  <rect x="202" y="254" width="95.9" height="20" rx="5" fill="url(#grad_rn_bare)"/>
+  <text x="305.9" y="268" paint-order="stroke" stroke="#111a2e" stroke-width="5" stroke-linejoin="round" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7">16.21 MB (univ 52.7) · 12.9×</text>
+  <g transform="translate(40.0,305.0) scale(0.5833)">
+    <circle cx="12" cy="12" r="2.1" fill="#61dafb"/>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.5" fill="none" stroke="#61dafb" stroke-width="1.5"/>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.5" fill="none" stroke="#61dafb" stroke-width="1.5" transform="rotate(60 12 12)"/>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.5" fill="none" stroke="#61dafb" stroke-width="1.5" transform="rotate(120 12 12)"/>
+  </g>
+  <g transform="translate(57.0,305.0) scale(0.5833)">
+    <path d="M12.0 4.0 C11.1 4.0 10.4 4.5 9.8 5.6 L3.8 17.4 C3.2 18.6 4.0 19.8 5.4 19.8 C6.2 19.8 7.0 19.3 7.5 18.4 L12.0 9.4 L16.5 18.4 C17.0 19.3 17.8 19.8 18.6 19.8 C20.0 19.8 20.8 18.6 20.2 17.4 L14.2 5.6 C13.6 4.5 12.9 4.0 12.0 4.0 Z" fill="#f8fafc"/>
+  </g>
+  <text x="77" y="316" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">RN Expo</text>
+  <rect x="202" y="302" width="142.0" height="20" rx="5" fill="#0f172a"/>
+  <rect x="202" y="302" width="127.3" height="20" rx="5" fill="url(#grad_rn_expo)"/>
+  <text x="337.3" y="316" paint-order="stroke" stroke="#111a2e" stroke-width="5" stroke-linejoin="round" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fcd34d">21.51 MB (univ 67.4) · 17.1×</text>
+  <g transform="translate(40.0,353.0) scale(0.5833)">
+    <polygon points="13.8,3.2 4.6,12.4 7.5,15.3 19.6,3.2" fill="#54c5f8"/>
+    <polygon points="13.8,11.2 8.9,16.1 13.8,21.0 19.6,21.0 14.7,16.1 19.6,11.2" fill="#0284c7"/>
+  </g>
+  <text x="77" y="364" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">Flutter</text>
+  <rect x="202" y="350" width="142.0" height="20" rx="5" fill="#0f172a"/>
+  <rect x="202" y="350" width="94.3" height="20" rx="5" fill="url(#grad_flutter)"/>
+  <text x="304.3" y="364" paint-order="stroke" stroke="#111a2e" stroke-width="5" stroke-linejoin="round" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#7dd3fc">15.93 MB (univ 45.2) · 12.6×</text>
   <rect x="550" y="90" width="506" height="366" rx="11" fill="#111a2e" stroke="#23324d" stroke-width="1.2"/>
   <g transform="translate(566.0,102.0) scale(0.7500)">
     <path d="M12.6 5.5 C13.2 4.1 14.5 3.1 15.9 3.0 C16.0 4.5 14.8 5.9 13.4 6.2 C12.9 6.3 12.4 5.9 12.6 5.5 Z" fill="#f1f5f9"/>
@@ -109,62 +122,75 @@
   </g>
   <text x="590" y="116" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#f8fafc">iOS Release .ipa (arm64, compressed)</text>
   <text x="568" y="134" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" fill="#94a3b8">App Store zip (.ipa) · multipliers vs. KMP + SwiftUI (2.27 MB)</text>
-  <line x1="716.0" y1="150" x2="716.0" y2="388" stroke="#1e293b" stroke-width="1"/>
-  <text x="716.0" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">0</text>
-  <line x1="754.5" y1="150" x2="754.5" y2="388" stroke="#1e293b" stroke-width="1"/>
-  <text x="754.5" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">3</text>
-  <line x1="793.0" y1="150" x2="793.0" y2="388" stroke="#1e293b" stroke-width="1"/>
-  <text x="793.0" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">6</text>
-  <line x1="831.5" y1="150" x2="831.5" y2="388" stroke="#1e293b" stroke-width="1"/>
-  <text x="831.5" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">9</text>
+  <line x1="728.0" y1="150" x2="728.0" y2="388" stroke="#1e293b" stroke-width="1"/>
+  <text x="728.0" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">0</text>
+  <line x1="763.5" y1="150" x2="763.5" y2="388" stroke="#1e293b" stroke-width="1"/>
+  <text x="763.5" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">3</text>
+  <line x1="799.0" y1="150" x2="799.0" y2="388" stroke="#1e293b" stroke-width="1"/>
+  <text x="799.0" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">6</text>
+  <line x1="834.5" y1="150" x2="834.5" y2="388" stroke="#1e293b" stroke-width="1"/>
+  <text x="834.5" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">9</text>
   <line x1="870.0" y1="150" x2="870.0" y2="388" stroke="#1e293b" stroke-width="1"/>
   <text x="870.0" y="405" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">12</text>
-  <g transform="translate(566.0,159.0) scale(0.7500)">
-    <rect x="1" y="1" width="22" height="22" rx="6" fill="#0c192c" stroke="#38bdf8" stroke-width="1.2"/>
-    <path d="M17.8 6.0 C19.0 8.9 18.5 12.3 16.5 14.5 C17.6 15.6 18.3 16.8 18.4 17.9 C16.8 17.1 15.1 16.9 13.5 17.5 C10.6 18.6 7.0 17.4 4.8 14.7 C6.9 15.8 9.4 15.9 11.4 14.9 C9.3 13.4 7.4 11.2 6.2 8.6 C8.2 10.4 10.5 11.8 12.7 12.6 C10.9 10.5 9.5 8.0 8.9 5.3 C10.9 7.6 13.3 9.6 15.6 10.8 C16.7 9.3 17.4 7.6 17.8 6.0 Z" fill="#38bdf8"/>
+  <g transform="translate(566.0,161.0) scale(0.5833)">
+    <polygon points="3.5,3.5 20.5,3.5 12.0,12.0 20.5,20.5 3.5,20.5" fill="#7f52ff"/>
+    <polygon points="3.5,3.5 12.4,3.5 3.5,12.4" fill="#c4b5fd"/>
+    <polygon points="3.5,12.4 12.0,12.0 20.5,20.5 3.5,20.5" fill="#6d28d9"/>
   </g>
-  <text x="590" y="172" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">KMP + SwiftUI</text>
-  <rect x="716" y="158" width="154.0" height="20" rx="5" fill="#0f172a"/>
-  <rect x="716" y="158" width="29.1" height="20" rx="5" fill="url(#grad_kmp_swiftui)"/>
-  <text x="753.1" y="172" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7">2.27 MB (.app 9.2)</text>
-  <rect x="878.1" y="160.0" width="38" height="16" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="0.9"/>
-  <text x="897.1" y="171.5" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#6ee7b7">BEST</text>
-  <g transform="translate(566.0,207.0) scale(0.7500)">
-    <rect x="1" y="1" width="22" height="22" rx="6" fill="#171130" stroke="#a78bfa" stroke-width="1.2"/>
-    <polygon points="6.2,6.0 18.0,6.0 12.1,12.0 18.0,18.0 6.2,18.0" fill="#a78bfa"/>
-    <polygon points="6.2,6.0 12.5,6.0 6.2,12.3" fill="#ddd6fe"/>
-    <polygon points="6.2,12.3 12.1,12.0 18.0,18.0 6.2,18.0" fill="#7c3aed"/>
+  <g transform="translate(583.0,161.0) scale(0.5833)">
+    <path d="M19.8 4.6 C21.5 8.5 20.8 13.1 18.1 16.0 C19.5 17.4 20.4 19.0 20.5 20.5 C18.4 19.4 16.1 19.1 13.9 19.9 C10.0 21.4 5.2 19.8 2.3 16.2 C5.1 17.7 8.4 17.8 11.1 16.5 C8.3 14.5 5.8 11.5 4.2 8.1 C6.8 10.5 9.9 12.3 12.8 13.4 C10.4 10.6 8.6 7.3 7.8 3.7 C10.5 6.8 13.7 9.4 16.7 11.0 C18.2 9.0 19.2 6.8 19.8 4.6 Z" fill="#f97316"/>
   </g>
-  <text x="590" y="220" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">KMP + Compose MP</text>
-  <rect x="716" y="206" width="154.0" height="20" rx="5" fill="#0f172a"/>
-  <rect x="716" y="206" width="130.0" height="20" rx="5" fill="url(#grad_kmp_compose)"/>
-  <text x="854.0" y="220" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#c4b5fd">10.1 MB (.app 33.4) · 4.5×</text>
-  <g transform="translate(566.0,255.0) scale(0.7500)">
-    <rect x="1" y="1" width="22" height="22" rx="6" fill="#071f19" stroke="#34d399" stroke-width="1.2"/>
-    <circle cx="12" cy="12" r="1.65" fill="#34d399"/>
-    <ellipse cx="12" cy="12" rx="7.6" ry="2.8" fill="none" stroke="#34d399" stroke-width="1.35"/>
-    <ellipse cx="12" cy="12" rx="7.6" ry="2.8" fill="none" stroke="#34d399" stroke-width="1.35" transform="rotate(60 12 12)"/>
-    <ellipse cx="12" cy="12" rx="7.6" ry="2.8" fill="none" stroke="#34d399" stroke-width="1.35" transform="rotate(120 12 12)"/>
+  <text x="603" y="172" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">KMP + SwiftUI</text>
+  <rect x="728" y="158" width="142.0" height="20" rx="5" fill="#0f172a"/>
+  <rect x="728" y="158" width="26.9" height="20" rx="5" fill="url(#grad_kmp_swiftui)"/>
+  <text x="762.9" y="172" paint-order="stroke" stroke="#111a2e" stroke-width="5" stroke-linejoin="round" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7">2.27 MB (.app 9.20)</text>
+  <rect x="894.4" y="160.0" width="38" height="16" rx="8" fill="#064e3b" stroke="#10b981" stroke-width="0.9"/>
+  <text x="913.4" y="171.5" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9" font-weight="700" fill="#6ee7b7">BEST</text>
+  <g transform="translate(566.0,209.0) scale(0.5833)">
+    <polygon points="3.5,3.5 20.5,3.5 12.0,12.0 20.5,20.5 3.5,20.5" fill="#7f52ff"/>
+    <polygon points="3.5,3.5 12.4,3.5 3.5,12.4" fill="#c4b5fd"/>
+    <polygon points="3.5,12.4 12.0,12.0 20.5,20.5 3.5,20.5" fill="#6d28d9"/>
   </g>
-  <text x="590" y="268" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">RN Bare</text>
-  <rect x="716" y="254" width="154.0" height="20" rx="5" fill="#0f172a"/>
-  <rect x="716" y="254" width="79.2" height="20" rx="5" fill="url(#grad_rn_bare)"/>
-  <text x="803.2" y="268" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7">6.17 MB (.app 22.0) · 2.7×</text>
-  <g transform="translate(566.0,303.0) scale(0.7500)">
-    <rect x="1" y="1" width="22" height="22" rx="6" fill="#211605" stroke="#fbbf24" stroke-width="1.2"/>
-    <path d="M12.0 5.3 C11.3 5.3 10.7 5.7 10.2 6.6 L5.2 16.4 C4.7 17.4 5.4 18.4 6.5 18.4 C7.2 18.4 7.8 18.0 8.2 17.2 L12.0 9.6 L15.8 17.2 C16.2 18.0 16.8 18.4 17.5 18.4 C18.6 18.4 19.3 17.4 18.8 16.4 L13.8 6.6 C13.3 5.7 12.7 5.3 12.0 5.3 Z" fill="#fbbf24"/>
+  <g transform="translate(583.0,209.0) scale(0.5833)">
+    <polygon points="12.0,2.2 20.5,7.1 20.5,16.9 12.0,21.8 3.5,16.9 3.5,7.1" fill="#4285f4"/>
+    <polygon points="12.0,2.2 20.5,7.1 20.5,16.9 12.0,12.0" fill="#3ddc84"/>
+    <polygon points="12.0,12.0 20.5,16.9 12.0,21.8 3.5,16.9" fill="#0ea5e9"/>
+    <polygon points="12.0,7.2 16.2,9.6 16.2,14.4 12.0,16.8 7.8,14.4 7.8,9.6" fill="#111a2e"/>
+    <circle cx="12.0" cy="12.0" r="2.2" fill="#38bdf8"/>
   </g>
-  <text x="590" y="316" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">RN Expo</text>
-  <rect x="716" y="302" width="154.0" height="20" rx="5" fill="#0f172a"/>
-  <rect x="716" y="302" width="125.3" height="20" rx="5" fill="url(#grad_rn_expo)"/>
-  <text x="849.3" y="316" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fcd34d">9.76 MB (.app 32.2) · 4.3×</text>
-  <g transform="translate(566.0,351.0) scale(0.7500)">
-    <rect x="1" y="1" width="22" height="22" rx="6" fill="#240b15" stroke="#fb7185" stroke-width="1.2"/>
-    <polygon points="13.1,4.8 5.8,12.1 8.1,14.4 17.7,4.8" fill="#fda4af"/>
-    <polygon points="13.1,11.2 9.2,15.1 13.1,19.0 17.7,19.0 13.8,15.1 17.7,11.2" fill="#fb7185"/>
+  <text x="603" y="220" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">KMP + Compose MP</text>
+  <rect x="728" y="206" width="142.0" height="20" rx="5" fill="#0f172a"/>
+  <rect x="728" y="206" width="119.9" height="20" rx="5" fill="url(#grad_kmp_compose)"/>
+  <text x="855.9" y="220" paint-order="stroke" stroke="#111a2e" stroke-width="5" stroke-linejoin="round" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#c4b5fd">10.13 MB (.app 33.44) · 4.5×</text>
+  <g transform="translate(566.0,257.0) scale(0.5833)">
+    <circle cx="12" cy="12" r="2.1" fill="#61dafb"/>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.5" fill="none" stroke="#61dafb" stroke-width="1.5"/>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.5" fill="none" stroke="#61dafb" stroke-width="1.5" transform="rotate(60 12 12)"/>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.5" fill="none" stroke="#61dafb" stroke-width="1.5" transform="rotate(120 12 12)"/>
   </g>
-  <text x="590" y="364" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">Flutter</text>
-  <rect x="716" y="350" width="154.0" height="20" rx="5" fill="#0f172a"/>
-  <rect x="716" y="350" width="83.7" height="20" rx="5" fill="url(#grad_flutter)"/>
-  <text x="807.7" y="364" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fda4af">6.52 MB (.app 15.3) · 2.9×</text>
+  <text x="603" y="268" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">RN Bare</text>
+  <rect x="728" y="254" width="142.0" height="20" rx="5" fill="#0f172a"/>
+  <rect x="728" y="254" width="73.0" height="20" rx="5" fill="url(#grad_rn_bare)"/>
+  <text x="809.0" y="268" paint-order="stroke" stroke="#111a2e" stroke-width="5" stroke-linejoin="round" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#6ee7b7">6.17 MB (.app 21.99) · 2.7×</text>
+  <g transform="translate(566.0,305.0) scale(0.5833)">
+    <circle cx="12" cy="12" r="2.1" fill="#61dafb"/>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.5" fill="none" stroke="#61dafb" stroke-width="1.5"/>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.5" fill="none" stroke="#61dafb" stroke-width="1.5" transform="rotate(60 12 12)"/>
+    <ellipse cx="12" cy="12" rx="9.5" ry="3.5" fill="none" stroke="#61dafb" stroke-width="1.5" transform="rotate(120 12 12)"/>
+  </g>
+  <g transform="translate(583.0,305.0) scale(0.5833)">
+    <path d="M12.0 4.0 C11.1 4.0 10.4 4.5 9.8 5.6 L3.8 17.4 C3.2 18.6 4.0 19.8 5.4 19.8 C6.2 19.8 7.0 19.3 7.5 18.4 L12.0 9.4 L16.5 18.4 C17.0 19.3 17.8 19.8 18.6 19.8 C20.0 19.8 20.8 18.6 20.2 17.4 L14.2 5.6 C13.6 4.5 12.9 4.0 12.0 4.0 Z" fill="#f8fafc"/>
+  </g>
+  <text x="603" y="316" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">RN Expo</text>
+  <rect x="728" y="302" width="142.0" height="20" rx="5" fill="#0f172a"/>
+  <rect x="728" y="302" width="115.5" height="20" rx="5" fill="url(#grad_rn_expo)"/>
+  <text x="851.5" y="316" paint-order="stroke" stroke="#111a2e" stroke-width="5" stroke-linejoin="round" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fcd34d">9.76 MB (.app 32.23) · 4.3×</text>
+  <g transform="translate(566.0,353.0) scale(0.5833)">
+    <polygon points="13.8,3.2 4.6,12.4 7.5,15.3 19.6,3.2" fill="#54c5f8"/>
+    <polygon points="13.8,11.2 8.9,16.1 13.8,21.0 19.6,21.0 14.7,16.1 19.6,11.2" fill="#0284c7"/>
+  </g>
+  <text x="603" y="364" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#f8fafc">Flutter</text>
+  <rect x="728" y="350" width="142.0" height="20" rx="5" fill="#0f172a"/>
+  <rect x="728" y="350" width="77.2" height="20" rx="5" fill="url(#grad_flutter)"/>
+  <text x="813.2" y="364" paint-order="stroke" stroke="#111a2e" stroke-width="5" stroke-linejoin="round" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#7dd3fc">6.52 MB (.app 15.34) · 2.9×</text>
 </svg>

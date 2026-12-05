@@ -4,14 +4,16 @@
 ![Android](https://img.shields.io/badge/Android-API%2037%20(arm64)-3ddc84?style=flat-square&logo=android&logoColor=white)
 ![iOS](https://img.shields.io/badge/iOS-27.2.1%20(iPhone%2017%20Pro)-334155?style=flat-square&logo=apple&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.4.21-7f52ff?style=flat-square&logo=kotlin&logoColor=white)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS%2016.4%2B-f97316?style=flat-square&logo=swift&logoColor=white)
+![Compose MP](https://img.shields.io/badge/Compose%20MP-1.13.0-4285f4?style=flat-square&logo=jetpackcompose&logoColor=white)
 ![React Native](https://img.shields.io/badge/React%20Native-0.88.1-059669?style=flat-square&logo=react&logoColor=white)
 ![Expo](https://img.shields.io/badge/Expo-SDK%2058-d97706?style=flat-square&logo=expo&logoColor=white)
-![Flutter](https://img.shields.io/badge/Flutter-3.50.1-e11d48?style=flat-square&logo=flutter&logoColor=white)
+![Flutter](https://img.shields.io/badge/Flutter-3.50.1-0284c7?style=flat-square&logo=flutter&logoColor=white)
 
-An apples-to-apples **Release build** benchmark comparing binary size, launch speed, CPU cost, and memory footprint across <img src="assets/icons/android.svg" width="14" height="14" alt="Android" /> **Android** and <img src="assets/icons/ios.svg" width="14" height="14" alt="iOS" /> **iOS** for a realistic lightweight utility / E2EE push-notification client.
+An apples-to-apples **Release build** benchmark comparing binary size, launch speed, CPU cost, and memory footprint across <img src="assets/icons/android.svg" width="15" height="15" alt="Android" /> **Android** and <img src="assets/icons/ios.svg" width="15" height="15" alt="iOS" /> **iOS** for a realistic lightweight utility / E2EE push-notification client.
 
-Every table, chart, and legend in this repository uses the **same canonical stack order** so you can scan straight across Android and iOS without hunting around:
-<img src="assets/icons/kmp-swiftui.svg" width="14" height="14" alt="KMP + SwiftUI" /> **KMP + SwiftUI** · <img src="assets/icons/kmp-compose.svg" width="14" height="14" alt="KMP + Compose MP" /> **KMP + Compose MP** · <img src="assets/icons/rn-bare.svg" width="14" height="14" alt="RN Bare" /> **RN Bare** · <img src="assets/icons/rn-expo.svg" width="14" height="14" alt="RN Expo" /> **RN Expo** · <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> **Flutter**
+Every chart, table, and legend follows the **same canonical stack order**:
+<img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/swift.svg" width="14" height="14" alt="Swift" /> **KMP + SwiftUI** · <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> **KMP + Compose MP** · <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> **RN Bare** · <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> **RN Expo** · <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> **Flutter**
 
 ---
 
@@ -19,32 +21,41 @@ Every table, chart, and legend in this repository uses the **same canonical stac
 
 ![Mobile Stack Benchmark Scorecard](charts/overview-scorecard.svg)
 
-### Parity Summary Matrix
+### <img src="assets/icons/android.svg" width="16" height="16" alt="Android" /> Android At a Glance
 
-| Stack | <img src="assets/icons/android.svg" width="13" height="13" alt="Android" /> Android APK (`arm64`) | <img src="assets/icons/ios.svg" width="13" height="13" alt="iOS" /> iOS `.ipa` | <img src="assets/icons/android.svg" width="13" height="13" alt="Android" /> Android RAM (FG PSS) | <img src="assets/icons/ios.svg" width="13" height="13" alt="iOS" /> iOS Footprint (Steady / Peak) | <img src="assets/icons/android.svg" width="13" height="13" alt="Android" /> / <img src="assets/icons/ios.svg" width="13" height="13" alt="iOS" /> Cold Start | <img src="assets/icons/android.svg" width="13" height="13" alt="Android" /> / <img src="assets/icons/ios.svg" width="13" height="13" alt="iOS" /> Startup CPU | iOS 24 MB NSE Fit |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| <img src="assets/icons/kmp-swiftui.svg" width="16" height="16" alt="KMP + SwiftUI" /> **KMP + SwiftUI** | *iOS native only* | **2.27 MB** | *iOS native only* | 14.7 MB / **14.9 MB** | — / 414 ms | — / **99.5 ms** | ✅ Yes |
-| <img src="assets/icons/kmp-compose.svg" width="16" height="16" alt="KMP + Compose MP" /> **KMP + Compose MP** | **1.26 MB** | 10.13 MB | **22.6 MB** | 39.0 MB / 87.7 MB | 262 ms / 438 ms | **100 ms** / 104.2 ms | ✅ Core only (`:cryptoCore`) |
-| <img src="assets/icons/rn-bare.svg" width="16" height="16" alt="RN Bare" /> **RN Bare** | 16.21 MB | 6.17 MB | 43.1 MB | **14.5 MB** / 15.2 MB | 281 ms / **386 ms** | 250 ms / 101.4 ms | ❌ No JS NSE sharing |
-| <img src="assets/icons/rn-expo.svg" width="16" height="16" alt="RN Expo" /> **RN Expo** | 21.51 MB | 9.76 MB | 48.6 MB | 17.2 MB / 17.9 MB | **232 ms** / 400 ms | 270 ms / 134.1 ms | ❌ No JS NSE sharing |
-| <img src="assets/icons/flutter.svg" width="16" height="16" alt="Flutter" /> **Flutter** | 15.93 MB | 6.52 MB | 64.8 MB | 116.1 MB / 168.3 MB | 400 ms / 436 ms | 840 ms / 146.9 ms | ❌ Exceeds cap |
+| Stack | `arm64` APK | Universal APK | Foreground RAM (PSS) | Cold / Warm Start | Startup CPU |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| <img src="assets/icons/kotlin.svg" width="15" height="15" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="15" height="15" alt="Compose" /> **KMP + Compose MP** | **1.26 MB** | **1.26 MB** | **22.6 MB** | 262 ms / 128 ms | **100 ms** |
+| <img src="assets/icons/react.svg" width="15" height="15" alt="React Native" /> **RN Bare** | 16.21 MB | 52.70 MB | 43.1 MB | 281 ms / 133 ms | 250 ms |
+| <img src="assets/icons/react.svg" width="15" height="15" alt="React Native" /> <img src="assets/icons/expo.svg" width="15" height="15" alt="Expo" /> **RN Expo** | 21.51 MB | 67.43 MB | 48.6 MB | **232 ms** / **110 ms** | 270 ms |
+| <img src="assets/icons/flutter.svg" width="15" height="15" alt="Flutter" /> **Flutter** | 15.93 MB | 45.19 MB | 64.8 MB | 400 ms / 376 ms | 840 ms |
 
-- **Smallest footprint & native-grade Android:** `KMP` produces a **1.26 MB** universal APK (**12.6×–17.1× smaller** than Flutter/RN) and uses **22.6 MB** Android RAM with **100 ms** startup CPU. Paired with SwiftUI on iOS, `:cryptoCore` shrinks to a **2.27 MB `.ipa`** and **14.7 MB** RAM.
-- **Fastest cold launch on both platforms:** Modern React Native (`Hermes` + `New Architecture`) wins launch latency on both Android (**232 ms** Expo) and iOS (**386 ms** Bare), while keeping iOS memory at **14.5–17.2 MB** because UIKit/Fabric views leave compositor buffers with the OS.
-- **Impeller vs. Skiko memory cost on 120Hz iOS:** Flutter (`3.50.1`, Impeller only) uses **116.1 MB** steady / **168.3 MB** peak `physical_footprint` on iPhone 17 Pro (**8.0×** RN Bare) due to Metal swapchains and render targets. `KMP + Compose MP` (Skiko) spikes to **87.7 MB** at launch and frees ~48 MB at `t ≈ 2.3s` to settle at **34.6–39.0 MB**.
+### <img src="assets/icons/ios.svg" width="16" height="16" alt="iOS" /> iOS At a Glance
+
+| Stack | `.ipa` Size | `.app` Size | Footprint (Steady / Peak) | Cold Launch | Startup CPU | 24 MB NSE Fit |
+| :--- | ---: | ---: | ---: | ---: | ---: | :---: |
+| <img src="assets/icons/kotlin.svg" width="15" height="15" alt="Kotlin" /> <img src="assets/icons/swift.svg" width="15" height="15" alt="Swift" /> **KMP + SwiftUI** | **2.27 MB** | **9.20 MB** | 14.7 MB / **14.9 MB** | 414 ms | **99.5 ms** | ✅ Yes |
+| <img src="assets/icons/kotlin.svg" width="15" height="15" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="15" height="15" alt="Compose" /> **KMP + Compose MP** | 10.13 MB | 33.44 MB | 39.0 MB / 87.7 MB | 438 ms | 104.2 ms | ✅ Core only (`:cryptoCore`) |
+| <img src="assets/icons/react.svg" width="15" height="15" alt="React Native" /> **RN Bare** | 6.17 MB | 21.99 MB | **14.5 MB** / 15.2 MB | **386 ms** | 101.4 ms | ❌ No JS NSE sharing |
+| <img src="assets/icons/react.svg" width="15" height="15" alt="React Native" /> <img src="assets/icons/expo.svg" width="15" height="15" alt="Expo" /> **RN Expo** | 9.76 MB | 32.23 MB | 17.2 MB / 17.9 MB | 400 ms | 134.1 ms | ❌ No JS NSE sharing |
+| <img src="assets/icons/flutter.svg" width="15" height="15" alt="Flutter" /> **Flutter** | 6.52 MB | 15.34 MB | 116.1 MB / 168.3 MB | 436 ms | 146.9 ms | ❌ Exceeds cap |
+
+- **Smallest binaries & Android footprint:** `KMP` produces a **1.26 MB** universal APK (**12.6×–17.1× smaller**) and **22.6 MB** Android RAM with **100 ms** startup CPU. Paired with SwiftUI on iOS, `:cryptoCore` trims down to a **2.27 MB `.ipa`** and **14.7 MB** footprint.
+- **Fastest cold launch on both platforms:** Modern React Native (`Hermes` + `New Architecture`) leads launch latency on Android (**232 ms** Expo) and iOS (**386 ms** Bare), while keeping iOS footprint low (**14.5–17.2 MB**) because UIKit/Fabric views leave compositor buffers with the OS.
+- **Impeller vs. Skiko memory cost on 120Hz iOS:** Flutter (`3.50.1`, Impeller only) consumes **116.1 MB** steady / **168.3 MB** peak `physical_footprint` on iPhone 17 Pro (**8.0×** RN Bare) due to Metal swapchains and render surfaces. `KMP + Compose MP` (Skiko) spikes to **87.7 MB** at launch and releases ~48 MB at `t ≈ 2.3s` to settle at **34.6–39.0 MB**.
 
 ---
 
 ## The Benchmark App (Real Workload, Not "Hello World")
 
-Instead of measuring empty template apps, every project builds in full Release mode (**R8 + resource shrinking** on Android; **AOT / Hermes / Xcode `-O` Release** on iOS) and **executes all 4 subsystems on startup**, printing `PUSH_BENCH_OK` once verified so dead-code elimination cannot strip dependencies away:
+Every app compiles under full Release optimizations (**R8 + resource shrinking** on Android; **AOT / Hermes / Xcode `-O` Release** on iOS) and **executes all 4 subsystems on startup**, logging `PUSH_BENCH_OK` so dead-code elimination cannot strip dependencies away:
 
-| Subsystem | Exercised on Startup | What Gets Pulled Into the Release Binary |
+| Subsystem | Exercised on Startup | What Gets Linked Into the Release Binary |
 | :--- | :--- | :--- |
 | **AES-256-GCM E2EE** | Random 256-bit key + IV; encrypt & decrypt `{"title":"Alert","body":"Server disk 92%","topic":"ops"}` | `cryptography-kotlin` / `cryptography_flutter` / `@noble/ciphers` + CSPRNG |
 | **HTTP + WebSocket** | Instantiate and retain HTTP & WebSocket client instances in memory | Ktor (`OkHttp` / `Darwin`) / `http` + `web_socket_channel` / RN networking |
 | **Secure Key Storage** | Write + read-back `bench_topic_key` in platform storage | `multiplatform-settings` / `flutter_secure_storage` / `react-native-keychain` / `expo-secure-store` |
-| **Local Notifications** | Initialize notification channel / UNUserNotificationCenter delegate | AndroidX `NotificationManagerCompat` / `flutter_local_notifications` / `@notifee` / `expo-notifications` |
+| **Local Notifications** | Initialize notification channel / `UNUserNotificationCenter` delegate | AndroidX `NotificationManagerCompat` / `flutter_local_notifications` / `@notifee` / `expo-notifications` |
 
 ---
 
@@ -54,18 +65,18 @@ Instead of measuring empty template apps, every project builds in full Release m
 
 ### <img src="assets/icons/android.svg" width="16" height="16" alt="Android" /> Android Release APK (`R8` + `shrinkResources`)
 
-| Metric | <img src="assets/icons/kmp-swiftui.svg" width="14" height="14" alt="KMP + SwiftUI" /> KMP + SwiftUI | <img src="assets/icons/kmp-compose.svg" width="14" height="14" alt="KMP + Compose MP" /> KMP + Compose MP | <img src="assets/icons/rn-bare.svg" width="14" height="14" alt="RN Bare" /> RN Bare | <img src="assets/icons/rn-expo.svg" width="14" height="14" alt="RN Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| **Universal APK** | — *(iOS only)* | **1.26 MB** | 52.70 MB | 67.43 MB | 45.19 MB |
-| **`arm64-v8a` Split APK** | — *(iOS only)* | **1.26 MB** *(all ABIs)* | 16.21 MB | 21.51 MB | 15.93 MB |
-| `lib/arm64-v8a` | — | **10.0 KB** | 12.95 MB | 16.30 MB | 15.21 MB |
-| `classes*.dex` *(compressed)* | — | 1.01 MB | 1.36 MB | 2.35 MB | **460.6 KB** |
-| `assets/` *(compressed)* | — | **48.7 KB** | 1.13 MB *(Hermes)* | 1.36 MB *(Hermes)* | 124.9 KB |
-| `res/` + `resources.arsc` | — | 71.6 KB | 548.4 KB | 1.12 MB | **50.2 KB** |
+| Metric | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> KMP + Compose MP | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> RN Bare | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
+| :--- | ---: | ---: | ---: | ---: |
+| **Universal APK** | **1.26 MB** | 52.70 MB | 67.43 MB | 45.19 MB |
+| **`arm64-v8a` Split APK** | **1.26 MB** *(all ABIs)* | 16.21 MB | 21.51 MB | 15.93 MB |
+| `lib/arm64-v8a` | **10.0 KB** | 12.95 MB | 16.30 MB | 15.21 MB |
+| `classes*.dex` *(compressed)* | 1.01 MB | 1.36 MB | 2.35 MB | **460.6 KB** |
+| `assets/` *(compressed)* | **48.7 KB** | 1.13 MB *(Hermes)* | 1.36 MB *(Hermes)* | 124.9 KB |
+| `res/` + `resources.arsc` | 71.6 KB | 548.4 KB | 1.12 MB | **50.2 KB** |
 
 ### <img src="assets/icons/ios.svg" width="16" height="16" alt="iOS" /> iOS Release `arm64` Bundle (`.ipa` Compressed & `.app` Uncompressed)
 
-| Metric | <img src="assets/icons/kmp-swiftui.svg" width="14" height="14" alt="KMP + SwiftUI" /> KMP + SwiftUI | <img src="assets/icons/kmp-compose.svg" width="14" height="14" alt="KMP + Compose MP" /> KMP + Compose MP | <img src="assets/icons/rn-bare.svg" width="14" height="14" alt="RN Bare" /> RN Bare | <img src="assets/icons/rn-expo.svg" width="14" height="14" alt="RN Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
+| Metric | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/swift.svg" width="14" height="14" alt="Swift" /> KMP + SwiftUI | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> KMP + Compose MP | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> RN Bare | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Compressed `.ipa`** | **2.27 MB** | 10.13 MB | 6.17 MB | 9.76 MB | 6.52 MB |
 | **Uncompressed `.app`** | **9.20 MB** | 33.44 MB | 21.99 MB | 32.23 MB | 15.34 MB |
@@ -74,7 +85,7 @@ Instead of measuring empty template apps, every project builds in full Release m
 | JS / Hermes Bundle | — | — | 1.43 MB | 1.67 MB | — |
 
 > [!IMPORTANT]
-> **iOS Notification Service Extension (NSE) compatibility:** Decrypting push payloads cleanly on iOS requires running E2EE crypto inside an NSE process capped by Apple at **24 MB RAM**. Standalone static `CryptoCore.framework` measures `18.04 MB` pre-link and dead-strips to **9.18 MB** inside SwiftUI (using **14.7 MB** steady / **14.9 MB** peak RAM) — so even a Compose MP app can share the same `:cryptoCore` module safely into its iOS NSE.
+> **iOS Notification Service Extension (NSE) compatibility:** Decrypting E2EE push payloads before display on iOS runs inside an NSE capped by Apple at **24 MB RAM**. Standalone static `CryptoCore.framework` measures `18.04 MB` pre-link and dead-strips to **9.18 MB** inside SwiftUI (**14.7 MB** steady / **14.9 MB** peak RAM) — letting even a Compose MP app link `:cryptoCore` safely inside its NSE.
 
 ---
 
@@ -84,19 +95,19 @@ Instead of measuring empty template apps, every project builds in full Release m
 
 ### <img src="assets/icons/android.svg" width="16" height="16" alt="Android" /> Android (`dumpsys meminfo`, Foreground 3-run median & Background 5s after `HOME`)
 
-| Metric | <img src="assets/icons/kmp-swiftui.svg" width="14" height="14" alt="KMP + SwiftUI" /> KMP + SwiftUI | <img src="assets/icons/kmp-compose.svg" width="14" height="14" alt="KMP + Compose MP" /> KMP + Compose MP | <img src="assets/icons/rn-bare.svg" width="14" height="14" alt="RN Bare" /> RN Bare | <img src="assets/icons/rn-expo.svg" width="14" height="14" alt="RN Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| **Foreground `TOTAL PSS`** | — *(iOS only)* | **22.6 MB** | 43.1 MB | 48.6 MB | 64.8 MB |
-| **Foreground `Private Dirty`** | — | **12.5 MB** | 22.4 MB | 23.9 MB | 33.0 MB |
-| **Foreground `TOTAL RSS`** | — | **144.5 MB** | 170.2 MB | 173.9 MB | 189.2 MB |
-| Native Heap PSS | — | **7.8 MB** | 12.1 MB | 11.9 MB | 23.4 MB |
-| Java Heap PSS | — | 2.7 MB | 5.4 MB | 6.8 MB | **1.7 MB** |
-| Code PSS | — | **4.8 MB** | 14.4 MB | 18.7 MB | 22.4 MB |
-| **Background `TOTAL PSS`** | — | **22.6 MB** | 41.2 MB | 46.3 MB | 63.3 MB |
+| Metric | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> KMP + Compose MP | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> RN Bare | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
+| :--- | ---: | ---: | ---: | ---: |
+| **Foreground `TOTAL PSS`** | **22.6 MB** | 43.1 MB | 48.6 MB | 64.8 MB |
+| **Foreground `Private Dirty`** | **12.5 MB** | 22.4 MB | 23.9 MB | 33.0 MB |
+| **Foreground `TOTAL RSS`** | **144.5 MB** | 170.2 MB | 173.9 MB | 189.2 MB |
+| Native Heap PSS | **7.8 MB** | 12.1 MB | 11.9 MB | 23.4 MB |
+| Java Heap PSS | 2.7 MB | 5.4 MB | 6.8 MB | **1.7 MB** |
+| Code PSS | **4.8 MB** | 14.4 MB | 18.7 MB | 22.4 MB |
+| **Background `TOTAL PSS`** | **22.6 MB** | 41.2 MB | 46.3 MB | 63.3 MB |
 
 ### <img src="assets/icons/ios.svg" width="16" height="16" alt="iOS" /> iOS (`xctrace Activity Monitor`, 12s live capture on iPhone 17 Pro)
 
-| Metric | <img src="assets/icons/kmp-swiftui.svg" width="14" height="14" alt="KMP + SwiftUI" /> KMP + SwiftUI | <img src="assets/icons/kmp-compose.svg" width="14" height="14" alt="KMP + Compose MP" /> KMP + Compose MP | <img src="assets/icons/rn-bare.svg" width="14" height="14" alt="RN Bare" /> RN Bare | <img src="assets/icons/rn-expo.svg" width="14" height="14" alt="RN Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
+| Metric | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/swift.svg" width="14" height="14" alt="Swift" /> KMP + SwiftUI | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> KMP + Compose MP | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> RN Bare | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | **Physical Footprint *(Steady 5–13s)*** | 14.7 MB | 39.0 MB | **14.5 MB** | 17.2 MB | 116.1 MB |
 | **Physical Footprint *(Launch Peak)*** | **14.9 MB** | 87.7 MB | 15.2 MB | 17.9 MB | 168.3 MB |
@@ -104,7 +115,7 @@ Instead of measuring empty template apps, every project builds in full Release m
 | **Real Private Mem** | **8.9 MB** | 11.0 MB | 10.9 MB | 13.4 MB | 21.9 MB |
 
 > [!NOTE]
-> **Why Flutter hits 116 MB steady / 168 MB peak on iOS:** Flutter `3.50` uses **Impeller** exclusively on iOS (Skia GPU rendering has been removed). While Flutter's CPU-side private memory is `21.9 MB`, Impeller's Metal swapchains and offscreen render targets on a 3× Retina 120Hz ProMotion display count toward the process `physical_footprint` (~90–145 MB extra) — the metric iOS Jetsam uses to evict background apps. Native-backed stacks (`KMP + SwiftUI`, `RN Bare`, `RN Expo`) hand compositor surfaces directly to UIKit/CoreAnimation.
+> **Why Flutter hits 116 MB steady / 168 MB peak on iOS:** Flutter `3.50` runs **Impeller** exclusively on iOS (Skia GPU rendering has been removed). While Flutter's CPU private RAM is `21.9 MB`, Impeller's Metal swapchains and offscreen render targets on a 3× Retina 120Hz ProMotion display count toward `physical_footprint` (~90–145 MB extra) — the metric iOS Jetsam uses when reclaiming background memory. Native-backed stacks (`KMP + SwiftUI`, `RN Bare`, `RN Expo`) hand compositor buffers off to UIKit/CoreAnimation.
 
 ---
 
@@ -112,12 +123,19 @@ Instead of measuring empty template apps, every project builds in full Release m
 
 ![App Launch Speed](charts/startup-speed.svg)
 
-| Platform & Metric | <img src="assets/icons/kmp-swiftui.svg" width="14" height="14" alt="KMP + SwiftUI" /> KMP + SwiftUI | <img src="assets/icons/kmp-compose.svg" width="14" height="14" alt="KMP + Compose MP" /> KMP + Compose MP | <img src="assets/icons/rn-bare.svg" width="14" height="14" alt="RN Bare" /> RN Bare | <img src="assets/icons/rn-expo.svg" width="14" height="14" alt="RN Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
+### <img src="assets/icons/android.svg" width="16" height="16" alt="Android" /> Android (`am start -W`, post-warmup medians)
+
+| Metric | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> KMP + Compose MP | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> RN Bare | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
+| :--- | ---: | ---: | ---: | ---: |
+| **Cold Start *(5-run median)*** | 262 ms | 281 ms | **232 ms** | 400 ms |
+| **Warm Start *(3-run median)*** | 128 ms | 133 ms | **110 ms** | 376 ms |
+
+### <img src="assets/icons/ios.svg" width="16" height="16" alt="iOS" /> iOS (`xctrace App Launch`, 3-run medians on iPhone 17 Pro)
+
+| Metric | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/swift.svg" width="14" height="14" alt="Swift" /> KMP + SwiftUI | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> KMP + Compose MP | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> RN Bare | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| <img src="assets/icons/android.svg" width="13" height="13" alt="Android" /> **Android Cold Start *(5-run median)*** | — *(iOS only)* | 262 ms | 281 ms | **232 ms** | 400 ms |
-| <img src="assets/icons/android.svg" width="13" height="13" alt="Android" /> **Android Warm Start *(3-run median)*** | — *(iOS only)* | 128 ms | 133 ms | **110 ms** | 376 ms |
-| <img src="assets/icons/ios.svg" width="13" height="13" alt="iOS" /> **iOS Cold Launch *(3-run median, total)*** | 414 ms | 438 ms | **386 ms** | 400 ms | 436 ms |
-| <img src="assets/icons/ios.svg" width="13" height="13" alt="iOS" /> **iOS UIKit Lifecycle → First Frame** | 94 ms | 114 ms | **70 ms** | 77 ms | 112 ms |
+| **Cold Launch *(Trace → First Frame)*** | 414 ms | 438 ms | **386 ms** | 400 ms | 436 ms |
+| **UIKit Lifecycle → First Frame** | 94 ms | 114 ms | **70 ms** | 77 ms | 112 ms |
 
 ---
 
@@ -125,14 +143,21 @@ Instead of measuring empty template apps, every project builds in full Release m
 
 ![Cold-Start CPU Cost and iOS Memory Timeline](charts/cpu-and-ios-timeline.svg)
 
-| Platform & Metric | <img src="assets/icons/kmp-swiftui.svg" width="14" height="14" alt="KMP + SwiftUI" /> KMP + SwiftUI | <img src="assets/icons/kmp-compose.svg" width="14" height="14" alt="KMP + Compose MP" /> KMP + Compose MP | <img src="assets/icons/rn-bare.svg" width="14" height="14" alt="RN Bare" /> RN Bare | <img src="assets/icons/rn-expo.svg" width="14" height="14" alt="RN Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
+### <img src="assets/icons/android.svg" width="16" height="16" alt="Android" /> Android (`/proc/<pid>/stat`)
+
+| Metric | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> KMP + Compose MP | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> RN Bare | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
+| :--- | ---: | ---: | ---: | ---: |
+| **Startup CPU *(first 3s)*** | **100 ms** | 250 ms | 270 ms | 840 ms |
+| **Foreground Idle CPU *(10s)*** | 0.15% | 1.20% | 1.85% | **0.10%** |
+| **Background Idle CPU *(10s)*** | **0.00%** | **0.00%** | 0.10% | **0.00%** |
+
+### <img src="assets/icons/ios.svg" width="16" height="16" alt="iOS" /> iOS (`xctrace Activity Monitor`, 12s live trace on iPhone 17 Pro)
+
+| Metric | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/swift.svg" width="14" height="14" alt="Swift" /> KMP + SwiftUI | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> KMP + Compose MP | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> RN Bare | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| <img src="assets/icons/android.svg" width="13" height="13" alt="Android" /> **Android Startup CPU *(first 3s)*** | — *(iOS only)* | **100 ms** | 250 ms | 270 ms | 840 ms |
-| <img src="assets/icons/android.svg" width="13" height="13" alt="Android" /> **Android Foreground Idle CPU *(10s)*** | — | 0.15% | 1.20% | 1.85% | **0.10%** |
-| <img src="assets/icons/android.svg" width="13" height="13" alt="Android" /> **Android Background Idle CPU *(10s)*** | — | **0.00%** | **0.00%** | 0.10% | **0.00%** |
-| <img src="assets/icons/ios.svg" width="13" height="13" alt="iOS" /> **iOS Startup CPU *(first ~3.3s)*** | **99.5 ms** | 104.2 ms | 101.4 ms | 134.1 ms | 146.9 ms |
-| <img src="assets/icons/ios.svg" width="13" height="13" alt="iOS" /> **iOS Foreground Idle CPU *(~7.7s)*** | 0.02% | 0.07% | **0.01%** | **0.01%** | **0.01%** |
-| <img src="assets/icons/ios.svg" width="13" height="13" alt="iOS" /> **iOS Total 12s CPU Time** | **101.1 ms** | 110.4 ms | 102.6 ms | 135.2 ms | 147.8 ms |
+| **Startup CPU *(first ~3.3s)*** | **99.5 ms** | 104.2 ms | 101.4 ms | 134.1 ms | 146.9 ms |
+| **Foreground Idle CPU *(~7.7s)*** | 0.02% | 0.07% | **0.01%** | **0.01%** | **0.01%** |
+| **Total 12s CPU Time** | **101.1 ms** | 110.4 ms | 102.6 ms | 135.2 ms | 147.8 ms |
 
 ---
 
@@ -140,10 +165,10 @@ Instead of measuring empty template apps, every project builds in full Release m
 
 | App Profile / Requirement | Best Match | Why |
 | :--- | :--- | :--- |
-| **Lean E2EE / push utility + iOS Notification Service Extension** | <img src="assets/icons/kmp-swiftui.svg" width="15" height="15" alt="KMP + SwiftUI" /> **KMP + SwiftUI** *(with Compose on Android)* | **1.26 MB / 22.6 MB** Android + **2.27 MB / 14.7 MB** iOS, with the exact same Kotlin crypto module linked natively into the iOS NSE. |
-| **100% shared UI with native Android efficiency** | <img src="assets/icons/kmp-compose.svg" width="15" height="15" alt="KMP + Compose MP" /> **KMP + Compose MP** | Native Compose speed & footprint on Android (**1.26 MB / 22.6 MB / 100 ms CPU**), reasonable **39.0 MB** steady iOS footprint, and `:cryptoCore` still shares into an NSE. |
-| **Lowest iOS memory + fastest cross-platform launch without writing SwiftUI** | <img src="assets/icons/rn-bare.svg" width="15" height="15" alt="RN Bare" /> **RN Bare** *(or* <img src="assets/icons/rn-expo.svg" width="15" height="15" alt="RN Expo" /> **Expo***)* | Native UIKit views under Fabric keep iOS steady footprint at **14.5 MB** (`RN Bare`) and launch time at **232 ms** Android / **386 ms** iOS. Requires Swift/Obj-C if you need an iOS NSE, plus manual `RoomDatabase` ProGuard keep rules under R8 on Android (`@notifee/react-native`). |
-| **Heavy custom 2D canvas / game-like custom UIs** | <img src="assets/icons/flutter.svg" width="15" height="15" alt="Flutter" /> **Flutter** | Deterministic cross-platform pixel rendering, but **8.4×** Android startup CPU (`840 ms`) and **116 MB** steady / **168 MB** peak iOS GPU surface footprint make it poorly suited for lightweight background/utility tools. |
+| **Lean E2EE / push utility + iOS Notification Service Extension** | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/swift.svg" width="14" height="14" alt="Swift" /> **KMP + SwiftUI** *(with Compose on Android)* | **1.26 MB / 22.6 MB** Android + **2.27 MB / 14.7 MB** iOS, sharing the exact same Kotlin `:cryptoCore` module inside the iOS NSE. |
+| **100% shared UI with native Android efficiency** | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> **KMP + Compose MP** | Native Compose speed & footprint on Android (**1.26 MB / 22.6 MB / 100 ms CPU**), reasonable **39.0 MB** steady iOS footprint, and `:cryptoCore` still shares into an NSE. |
+| **Lowest iOS memory + fastest launch without writing SwiftUI** | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> **RN Bare** *(or* <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> **Expo***)* | Native UIKit views under Fabric keep iOS footprint at **14.5 MB** (`RN Bare`) and launch at **232 ms** Android / **386 ms** iOS. Requires Swift/Obj-C for an iOS NSE and manual `RoomDatabase` ProGuard keep rules under R8 on Android (`@notifee/react-native`). |
+| **Heavy custom 2D canvas / animation-driven UIs** | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> **Flutter** | Deterministic cross-platform pixel rendering, but **8.4×** Android startup CPU (`840 ms`) and **116 MB** steady / **168 MB** peak iOS GPU surface footprint make it a poor fit for lean background/utility apps. |
 
 ---
 
@@ -162,11 +187,11 @@ Instead of measuring empty template apps, every project builds in full Release m
 
 | Stack | Runtime / Compiler | Key Libraries |
 | :--- | :--- | :--- |
-| <img src="assets/icons/kmp-swiftui.svg" width="16" height="16" alt="KMP + SwiftUI" /> **KMP + SwiftUI** (`apps/kmp/iosSwiftUiApp`) | Kotlin/Native `2.4.21`, SwiftUI (`Release` `-O`) | Statically links `:cryptoCore` only (`CryptoCore.framework`, no Compose/Skiko) |
-| <img src="assets/icons/kmp-compose.svg" width="16" height="16" alt="KMP + Compose MP" /> **KMP + Compose MP** (`apps/kmp`) | Kotlin `2.4.21`, Compose Multiplatform `1.13.0` | Ktor `3.6.2` (`OkHttp` / `Darwin`), `cryptography-kotlin` `0.6.0`, `kotlinx-serialization-json` `1.13.0`, `kotlinx-coroutines` `1.11.0`, `multiplatform-settings-no-arg` `1.3.0`, `androidx.activity:activity-compose` `1.13.0`, `androidx.core:core-ktx` `1.16.0` (resolved `1.19.0`) |
-| <img src="assets/icons/rn-bare.svg" width="16" height="16" alt="RN Bare" /> **RN Bare** (`apps/rn-bare`) | React Native `0.88.1`, React `19.3.0`, Hermes `260318099.0.5`, New Architecture (Fabric) | `@noble/ciphers` `2.4.0`, `react-native-get-random-values` `2.1.0`, `react-native-keychain` `11.0.0`, `@notifee/react-native` `9.1.8` |
-| <img src="assets/icons/rn-expo.svg" width="16" height="16" alt="RN Expo" /> **RN Expo** (`apps/rn-expo`) | Expo SDK `58` (`58.1.1`), React Native `0.88.1`, React `19.3.0`, Hermes `260318099.0.5`, New Architecture (Fabric) | `@noble/ciphers` `2.4.0`, `expo-crypto` `58.0.9`, `expo-secure-store` `58.0.3`, `expo-notifications` `58.1.11` |
-| <img src="assets/icons/flutter.svg" width="16" height="16" alt="Flutter" /> **Flutter** (`apps/flutter`) | Flutter `3.50.1` (`stable`, rev `ae9b586f34`), Dart `3.14.0`, **Impeller** | `material_ui` `1.12.0`, `cryptography` `2.9.0`, `cryptography_flutter` `2.3.4`, `http` `1.6.0`, `web_socket_channel` `3.0.3`, `flutter_secure_storage` `11.2.0`, `flutter_local_notifications` `23.0.4`, `desugar_jdk_libs` `2.1.5` |
+| <img src="assets/icons/kotlin.svg" width="15" height="15" alt="Kotlin" /> <img src="assets/icons/swift.svg" width="15" height="15" alt="Swift" /> **KMP + SwiftUI** (`apps/kmp/iosSwiftUiApp`) | Kotlin/Native `2.4.21`, SwiftUI (`Release` `-O`) | Statically links `:cryptoCore` only (`CryptoCore.framework`, no Compose/Skiko) |
+| <img src="assets/icons/kotlin.svg" width="15" height="15" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="15" height="15" alt="Compose" /> **KMP + Compose MP** (`apps/kmp`) | Kotlin `2.4.21`, Compose Multiplatform `1.13.0` | Ktor `3.6.2` (`OkHttp` / `Darwin`), `cryptography-kotlin` `0.6.0`, `kotlinx-serialization-json` `1.13.0`, `kotlinx-coroutines` `1.11.0`, `multiplatform-settings-no-arg` `1.3.0`, `androidx.activity:activity-compose` `1.13.0`, `androidx.core:core-ktx` `1.16.0` (resolved `1.19.0`) |
+| <img src="assets/icons/react.svg" width="15" height="15" alt="React Native" /> **RN Bare** (`apps/rn-bare`) | React Native `0.88.1`, React `19.3.0`, Hermes `260318099.0.5`, New Architecture (Fabric) | `@noble/ciphers` `2.4.0`, `react-native-get-random-values` `2.1.0`, `react-native-keychain` `11.0.0`, `@notifee/react-native` `9.1.8` |
+| <img src="assets/icons/react.svg" width="15" height="15" alt="React Native" /> <img src="assets/icons/expo.svg" width="15" height="15" alt="Expo" /> **RN Expo** (`apps/rn-expo`) | Expo SDK `58` (`58.1.1`), React Native `0.88.1`, React `19.3.0`, Hermes `260318099.0.5`, New Architecture (Fabric) | `@noble/ciphers` `2.4.0`, `expo-crypto` `58.0.9`, `expo-secure-store` `58.0.3`, `expo-notifications` `58.1.11` |
+| <img src="assets/icons/flutter.svg" width="15" height="15" alt="Flutter" /> **Flutter** (`apps/flutter`) | Flutter `3.50.1` (`stable`, rev `ae9b586f34`), Dart `3.14.0`, **Impeller** | `material_ui` `1.12.0`, `cryptography` `2.9.0`, `cryptography_flutter` `2.3.4`, `http` `1.6.0`, `web_socket_channel` `3.0.3`, `flutter_secure_storage` `11.2.0`, `flutter_local_notifications` `23.0.4`, `desugar_jdk_libs` `2.1.5` |
 
 ### Build Toolchains
 
@@ -192,7 +217,7 @@ mobile-stack-benchmark/
 │   ├── rn-bare/             # React Native 0.88.1 CLI (Hermes + New Architecture)
 │   ├── rn-expo/             # Expo SDK 58 managed project (prebuild via `npx expo prebuild`)
 │   └── flutter/             # Flutter 3.50.1 Android & iOS project (Impeller)
-├── assets/icons/            # Vector platform & stack badges embedded in README & charts
+├── assets/icons/            # Individual vector platform & tech icons (android, ios, kotlin, swift, compose, react, expo, flutter)
 ├── charts/                  # Dark-studio telemetry SVG charts generated from results JSON
 ├── results/                 # Canonical benchmark dataset (benchmark_results.json)
 └── scripts/                 # Reproducible size, Android/iOS benchmark, and chart scripts
