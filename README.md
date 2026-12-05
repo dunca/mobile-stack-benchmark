@@ -42,7 +42,7 @@ Instead of comparing empty "Hello World" templates, every app links and executes
 
 | Platform | Target Device / Runtime | Measurement Tools |
 | :--- | :--- | :--- |
-| **Android** | Android 37 (`arm64-v8a` emulator, 1,536 MB RAM, `swiftshader_indirect`) | `am start -W` (post-warmup), `/proc/<pid>/stat`, `dumpsys meminfo` |
+| **Android** | Android 37 (`arm64-v8a` emulator, 4 GB RAM, `swiftshader_indirect`) | `am start -W` (post-warmup), `/proc/<pid>/stat`, `dumpsys meminfo` |
 | **iOS** | Physical iPhone 17 Pro (`arm64`, iOS `27.2.1`) | `xcrun devicectl`, `xcrun xctrace` (`App Launch`, `Activity Monitor`) |
 
 ---

@@ -1,7 +1,7 @@
 {
   "metadata": {
     "benchmark_date": "2026-12-05",
-    "android_environment": "Android 37 (API 37.0) arm64-v8a emulator, 1536 MB RAM, swiftshader_indirect",
+    "android_environment": "Android 37 (API 37.0) arm64-v8a emulator, 4096 MB RAM, swiftshader_indirect",
     "ios_environment": "iPhone 17 Pro (iOS 27.2.1, arm64 physical device)",
     "build_tools": {
       "xcode": "27.2 (27B52)",
