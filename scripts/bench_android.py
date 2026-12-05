@@ -8,10 +8,10 @@ import subprocess
 import time
 
 DEFAULT_APPS = [
-    {"name": "KMP", "pkg": "com.pushbench.kmp", "activity": "com.pushbench.kmp/.MainActivity"},
-    {"name": "Flutter", "pkg": "com.pushbench.flutter_demo", "activity": "com.pushbench.flutter_demo/.MainActivity"},
+    {"name": "KMP (Compose MP)", "pkg": "com.pushbench.kmp", "activity": "com.pushbench.kmp/.MainActivity"},
     {"name": "RN Bare", "pkg": "com.pushbench.rnbare", "activity": "com.pushbench.rnbare/.MainActivity"},
     {"name": "RN Expo", "pkg": "com.pushbench.rnexpo", "activity": "com.pushbench.rnexpo/.MainActivity"},
+    {"name": "Flutter", "pkg": "com.pushbench.flutter_demo", "activity": "com.pushbench.flutter_demo/.MainActivity"},
 ]
 
 

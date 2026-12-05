@@ -26,10 +26,10 @@ ios-ipas/
 **/.xcode.env.local
 **/DerivedData/
 **/xcuserdata/
-kmp_demo/iosSwiftUiApp/*.xcodeproj/
-kmp_demo/iosComposeApp/*.xcodeproj/
-kmp_demo/iosSwiftUiApp/Info.plist
-kmp_demo/iosComposeApp/Info.plist
+apps/kmp/iosSwiftUiApp/*.xcodeproj/
+apps/kmp/iosComposeApp/*.xcodeproj/
+apps/kmp/iosSwiftUiApp/Info.plist
+apps/kmp/iosComposeApp/Info.plist
 
 # Dependencies & Caches
 **/node_modules/

@@ -17,31 +17,31 @@ APPS = [
         "name": "KMP + SwiftUI",
         "bundle_id": "com.pushbench.kmpswiftui",
         "proc_hint": "PushBench KMP SwiftUI",
-        "app_path": ROOT / "kmp_demo/iosSwiftUiApp/build/Build/Products/Release-iphoneos/PushBenchKmpSwiftUI.app",
+        "app_path": ROOT / "apps/kmp/iosSwiftUiApp/build/Build/Products/Release-iphoneos/PushBenchKmpSwiftUI.app",
     },
     {
         "name": "KMP + Compose MP",
         "bundle_id": "com.pushbench.kmp",
         "proc_hint": "PushBench KMP Compose",
-        "app_path": ROOT / "kmp_demo/iosComposeApp/build/Build/Products/Release-iphoneos/PushBenchKmpCompose.app",
-    },
-    {
-        "name": "Flutter",
-        "bundle_id": "com.pushbench.flutterDemo",
-        "proc_hint": "Runner",
-        "app_path": ROOT / "flutter_demo/build/ios_signed/Build/Products/Release-iphoneos/Runner.app",
+        "app_path": ROOT / "apps/kmp/iosComposeApp/build/Build/Products/Release-iphoneos/PushBenchKmpCompose.app",
     },
     {
         "name": "RN Bare",
         "bundle_id": "com.pushbench.rnbare",
         "proc_hint": "RnBareDemo",
-        "app_path": ROOT / "rn_bare_demo/ios/build/Build/Products/Release-iphoneos/RnBareDemo.app",
+        "app_path": ROOT / "apps/rn-bare/ios/build/Build/Products/Release-iphoneos/RnBareDemo.app",
     },
     {
         "name": "RN Expo",
         "bundle_id": "com.pushbench.rnexpo",
         "proc_hint": "PushBenchExpo",
-        "app_path": ROOT / "rn_expo_demo/ios/build/Build/Products/Release-iphoneos/PushBenchExpo.app",
+        "app_path": ROOT / "apps/rn-expo/ios/build/Build/Products/Release-iphoneos/PushBenchExpo.app",
+    },
+    {
+        "name": "Flutter",
+        "bundle_id": "com.pushbench.flutterDemo",
+        "proc_hint": "Runner",
+        "app_path": ROOT / "apps/flutter/build/ios_signed/Build/Products/Release-iphoneos/Runner.app",
     },
 ]
 

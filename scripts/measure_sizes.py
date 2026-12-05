@@ -17,13 +17,13 @@ def fmt_size(num_bytes):
 
 def inspect_apks():
     apks = [
-        ("KMP Release", ROOT / "kmp_demo/androidApp/build/outputs/apk/release/androidApp-release.apk"),
-        ("Flutter Universal", ROOT / "flutter_demo/build/app/outputs/flutter-apk/app-release.apk"),
-        ("Flutter arm64-v8a", ROOT / "flutter_demo/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"),
-        ("RN Bare Universal", ROOT / "rn_bare_demo/android/app/build/outputs/apk/release/app-universal-release.apk"),
-        ("RN Bare arm64-v8a", ROOT / "rn_bare_demo/android/app/build/outputs/apk/release/app-arm64-v8a-release.apk"),
-        ("RN Expo Universal", ROOT / "rn_expo_demo/android/app/build/outputs/apk/release/app-universal-release.apk"),
-        ("RN Expo arm64-v8a", ROOT / "rn_expo_demo/android/app/build/outputs/apk/release/app-arm64-v8a-release.apk"),
+        ("KMP (Compose MP)", ROOT / "apps/kmp/androidApp/build/outputs/apk/release/androidApp-release.apk"),
+        ("RN Bare Universal", ROOT / "apps/rn-bare/android/app/build/outputs/apk/release/app-universal-release.apk"),
+        ("RN Bare arm64-v8a", ROOT / "apps/rn-bare/android/app/build/outputs/apk/release/app-arm64-v8a-release.apk"),
+        ("RN Expo Universal", ROOT / "apps/rn-expo/android/app/build/outputs/apk/release/app-universal-release.apk"),
+        ("RN Expo arm64-v8a", ROOT / "apps/rn-expo/android/app/build/outputs/apk/release/app-arm64-v8a-release.apk"),
+        ("Flutter Universal", ROOT / "apps/flutter/build/app/outputs/flutter-apk/app-release.apk"),
+        ("Flutter arm64-v8a", ROOT / "apps/flutter/build/app/outputs/flutter-apk/app-arm64-v8a-release.apk"),
     ]
     print("=== Android APKs ===")
     for label, path in apks:
@@ -50,11 +50,11 @@ def inspect_apks():
 
 def inspect_ios():
     apps = [
-        ("KMP + SwiftUI", "kmp_swiftui", ROOT / "kmp_demo/iosSwiftUiApp/build/Build/Products/Release-iphoneos/PushBenchKmpSwiftUI.app"),
-        ("KMP + Compose MP", "kmp_compose", ROOT / "kmp_demo/iosComposeApp/build/Build/Products/Release-iphoneos/PushBenchKmpCompose.app"),
-        ("Flutter", "flutter", ROOT / "flutter_demo/build/ios_signed/Build/Products/Release-iphoneos/Runner.app"),
-        ("RN Bare", "rn_bare", ROOT / "rn_bare_demo/ios/build/Build/Products/Release-iphoneos/RnBareDemo.app"),
-        ("RN Expo", "rn_expo", ROOT / "rn_expo_demo/ios/build/Build/Products/Release-iphoneos/PushBenchExpo.app"),
+        ("KMP + SwiftUI", "kmp_swiftui", ROOT / "apps/kmp/iosSwiftUiApp/build/Build/Products/Release-iphoneos/PushBenchKmpSwiftUI.app"),
+        ("KMP + Compose MP", "kmp_compose", ROOT / "apps/kmp/iosComposeApp/build/Build/Products/Release-iphoneos/PushBenchKmpCompose.app"),
+        ("RN Bare", "rn_bare", ROOT / "apps/rn-bare/ios/build/Build/Products/Release-iphoneos/RnBareDemo.app"),
+        ("RN Expo", "rn_expo", ROOT / "apps/rn-expo/ios/build/Build/Products/Release-iphoneos/PushBenchExpo.app"),
+        ("Flutter", "flutter", ROOT / "apps/flutter/build/ios_signed/Build/Products/Release-iphoneos/Runner.app"),
     ]
     ipa_dir = ROOT / "ios-ipas"
     ipa_dir.mkdir(exist_ok=True)
