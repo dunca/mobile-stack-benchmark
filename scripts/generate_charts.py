@@ -469,7 +469,7 @@ def make_memory_svg(data):
         "iPhone 17 Pro (iOS 27.2.1); includes Metal GPU surfaces",
         ios_items, 180.0, "MB", platform_icon="ios", grouped=True,
         legend=[("Steady (5-13s)", "1.0"), ("Launch Peak", "0.45")],
-        vline=(24.0, "24 MB NSE cap"),
+        vline=(24.0, "~24 MB NSE baseline"),
         label_w=160, right_pad=122,
     )
 
@@ -607,7 +607,7 @@ def make_cpu_timeline_svg(data):
 
     # Right panel: iOS memory timeline
     rx, ry, rw, rh = 538, 90, 518, 441
-    draw_card(lines, rx, ry, rw, rh, "iOS Physical Footprint Over Time (0-13s)", "Dashed rose line = Apple 24 MB Notification Service Extension limit", platform_icon="ios")
+    draw_card(lines, rx, ry, rw, rh, "iOS Physical Footprint Over Time (0-13s)", "Dashed rose line = ~24 MB NSE baseline (Apple Forums; higher on newer devices)", platform_icon="ios")
 
     leg_items = [
         ("KMP+SwiftUI", "kmp_swiftui", 108),
@@ -639,7 +639,7 @@ def make_cpu_timeline_svg(data):
 
     nse_y = py + ph - (24.0 / max_m) * ph
     lines.append(f'  <line x1="{px}" y1="{nse_y:.1f}" x2="{px + pw}" y2="{nse_y:.1f}" stroke="{LIMIT_RED}" stroke-width="1.3" stroke-dasharray="5,4"/>')
-    lines.append(f'  <text x="{px + pw * 0.48:.1f}" y="{nse_y - 5:.1f}" text-anchor="middle" font-family="{FONT}" font-size="10" font-weight="600" fill="{LIMIT_RED_TEXT}">24 MB NSE limit</text>')
+    lines.append(f'  <text x="{px + pw * 0.48:.1f}" y="{nse_y - 5:.1f}" text-anchor="middle" font-family="{FONT}" font-size="10" font-weight="600" fill="{LIMIT_RED_TEXT}">~24 MB NSE baseline</text>')
 
     for area_key in ["flutter", "kmp_compose"]:
         pts = i[area_key]["timeline_mem_mb"]

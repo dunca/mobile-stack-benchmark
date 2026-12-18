@@ -36,7 +36,7 @@ Every chart, table, and legend follows the **same canonical stack order**:
 
 ### <img src="assets/icons/ios.svg" width="16" height="16" alt="iOS" /> iOS At a Glance (Physical iPhone 17 Pro · iOS 27.2.1)
 
-| Stack | `.ipa` Size | `.app` Size | Footprint (Steady / Peak) | Cold Launch | Startup CPU | 24 MB NSE Fit |
+| Stack | `.ipa` Size | `.app` Size | Footprint (Steady / Peak) | Cold Launch | Startup CPU | ~24 MB NSE Fit |
 | :--- | ---: | ---: | ---: | ---: | ---: | :---: |
 | <img src="assets/icons/kotlin.svg" width="15" height="15" alt="Kotlin" /> <img src="assets/icons/swift.svg" width="15" height="15" alt="Swift" /> **KMP + SwiftUI** | **2.27 MB** | **9.20 MB** | 14.7 MB / **14.9 MB** | 414 ms | **99.5 ms** | ✅ Yes |
 | <img src="assets/icons/kotlin.svg" width="15" height="15" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="15" height="15" alt="Compose" /> **KMP + Compose MP** | 10.13 MB | 33.44 MB | 39.0 MB / 87.7 MB | 438 ms | 104.2 ms | ✅ Core only (`:cryptoCore`) |
@@ -94,7 +94,7 @@ Every app executes all 4 subsystems on startup and logs `PUSH_BENCH_OK` so dead-
 | JS / Hermes Bundle | — | — | 1.43 MB | 1.67 MB | — |
 
 > [!IMPORTANT]
-> **iOS Notification Service Extension (NSE) compatibility:** Decrypting E2EE push payloads before display on iOS runs inside an NSE capped by Apple at **24 MB RAM**. Standalone static `CryptoCore.framework` measures `18.04 MB` pre-link and dead-strips to **9.18 MB** inside SwiftUI (**14.7 MB** steady / **14.9 MB** peak RAM) — letting even a Compose MP app link `:cryptoCore` safely inside its NSE.
+> **iOS Notification Service Extension (NSE) compatibility:** Decrypting E2EE push payloads before display on iOS runs inside an NSE. Apple does not publish an official memory limit; an Apple engineer quotes **24 MB** ([Apple Developer Forums](https://developer.apple.com/forums/thread/807554)) as the baseline cap (newer devices/iOS versions can grant much more headroom — e.g. ~162 MB via `os_proc_available_memory()` on an iPhone 17 Pro running iOS 27 — while older devices/iOS versions can still hit ~24 MB). Standalone static `CryptoCore.framework` measures `18.04 MB` pre-link and dead-strips to **9.18 MB** inside SwiftUI (**14.7 MB** steady / **14.9 MB** peak RAM) — letting even a Compose MP app link `:cryptoCore` safely inside its NSE.
 
 ---
 
