@@ -12,6 +12,8 @@
 
 An apples-to-apples **Release build** benchmark comparing binary size, launch speed, CPU cost, and memory footprint across <img src="assets/icons/android.svg" width="15" height="15" alt="Android" /> **Android** and <img src="assets/icons/ios.svg" width="15" height="15" alt="iOS" /> **iOS** for a realistic lightweight utility / E2EE push-notification client.
 
+> **Scope:** This benchmark intentionally covers **cross-platform code-sharing stacks** only — standalone single-platform apps (pure Swift on iOS without KMP, or Android-only Kotlin without KMP) are omitted, with **KMP + SwiftUI / Compose** representing the shared-logic + native-UI baseline.
+
 Every chart, table, and legend follows the **same canonical stack order**:
 <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/swift.svg" width="14" height="14" alt="Swift" /> **KMP + SwiftUI** · <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> **KMP + Compose MP** · <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> **RN Bare** · <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> **RN Expo** · <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> **Flutter**
 
