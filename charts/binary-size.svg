@@ -32,7 +32,7 @@
   <rect x="0" y="0" width="1080" height="480" rx="14" fill="#0b1120" stroke="#1e293b" stroke-width="1.5"/>
   <text x="28" y="38" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#f8fafc">Release Binary Size Comparison (Lower is Better)</text>
   <rect x="924" y="18" width="128" height="24" rx="12" fill="#172554" stroke="#1d4ed8" stroke-width="1"/>
-  <text x="988.0" y="34" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#93c5fd">Tested 2026-12-05</text>
+  <text x="988.0" y="34" text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#93c5fd">Tested 2026-12-18</text>
   <text x="28" y="60" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#94a3b8">Canonical 5-row parity  |  AES-256-GCM + HTTP/WS + Secure Storage + Local Notifications (R8 / AOT / Hermes)</text>
   <line x1="28" y1="74" x2="1052" y2="74" stroke="#1e293b" stroke-width="1.2"/>
   <rect x="24" y="90" width="506" height="366" rx="11" fill="#111a2e" stroke="#23324d" stroke-width="1.2"/>

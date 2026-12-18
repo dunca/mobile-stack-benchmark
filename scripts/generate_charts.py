@@ -351,14 +351,14 @@ def build_overview_scorecard_svg(data):
 
     android_cols = [
         ("APK Size (arm64)", "scale 0–24 MB", 24.0, "MB_2", lambda k: a[ANDROID_KEY_MAP[k]]["apk_arm64_mb"], "kmp_compose"),
-        ("Foreground RAM", "scale 0–80 MB (PSS)", 80.0, "MB_1", lambda k: a[ANDROID_KEY_MAP[k]]["fg_pss_mb"], "kmp_compose"),
-        ("Cold Start", "scale 0–460 ms", 460.0, "ms_0", lambda k: a[ANDROID_KEY_MAP[k]]["cold_start_median_ms"], "rn_expo"),
-        ("Startup CPU", "scale 0–900 ms", 900.0, "ms_0", lambda k: a[ANDROID_KEY_MAP[k]]["startup_cpu_ms"], "kmp_compose"),
+        ("Foreground RAM", "scale 0–145 MB (PSS)", 145.0, "MB_1", lambda k: a[ANDROID_KEY_MAP[k]]["fg_pss_mb"], "kmp_compose"),
+        ("Cold Ready", "scale 0–320 ms (TTFD)", 320.0, "ms_0", lambda k: a[ANDROID_KEY_MAP[k]]["cold_ready_median_ms"], "kmp_compose"),
+        ("Startup CPU", "scale 0–800 ms", 800.0, "ms_0", lambda k: a[ANDROID_KEY_MAP[k]]["startup_cpu_ms"], "kmp_compose"),
     ]
     draw_platform_panel(
         88, 250, "android",
-        "Android (API 37 arm64-v8a Emulator · 4 GB RAM)",
-        "Release APK + runtime telemetry · KMP + SwiftUI omitted (iOS-only)",
+        "Android (Physical Pixel 6 · API 37 · Mali-G78)",
+        "Release APK + ART speed-profile · KMP + SwiftUI omitted (iOS-only)",
         android_cols, ANDROID_ORDER,
     )
 
@@ -448,8 +448,8 @@ def make_memory_svg(data):
     draw_hbar_card(
         lines, 24, 90, 506, 381,
         "Android Foreground Memory (MB)",
-        "API 37 arm64-v8a emulator, steady state after 5s",
-        android_items, 80.0, "MB", platform_icon="android", grouped=True,
+        "Pixel 6 (API 37, Mali-G78), steady state after 5s",
+        android_items, 145.0, "MB", platform_icon="android", grouped=True,
         legend=[("TOTAL PSS", "1.0"), ("Private Dirty", "0.45")],
         label_w=160, right_pad=122,
     )
@@ -483,25 +483,25 @@ def make_startup_svg(data):
     lines = svg_header(
         w, h,
         "App Launch Speed (Lower is Better)",
-        "Canonical 5-row parity  |  Android: am start -W post-warmup  |  iOS: Instruments App Launch (3-run medians)",
+        "Canonical 5-row parity  |  Android: Time-to-Ready (PUSH_BENCH_OK) & Warm Start  |  iOS: Instruments App Launch",
         date_label,
     )
 
     a = data["android"]["apps"]
-    best_a = a["rn_expo"]["cold_start_median_ms"]
+    best_a = a["kmp"]["cold_ready_median_ms"]
     android_items = [
         ("kmp_swiftui", None, "Not applicable on Android"),
-        ("kmp_compose", a["kmp"]["cold_start_median_ms"], a["kmp"]["warm_start_median_ms"], f"(+{int(round(a['kmp']['cold_start_median_ms'] - best_a))} ms)", "warm", False),
-        ("rn_bare", a["rn_bare"]["cold_start_median_ms"], a["rn_bare"]["warm_start_median_ms"], f"(+{int(round(a['rn_bare']['cold_start_median_ms'] - best_a))} ms)", "warm", False),
-        ("rn_expo", a["rn_expo"]["cold_start_median_ms"], a["rn_expo"]["warm_start_median_ms"], "", "warm", True),
-        ("flutter", a["flutter"]["cold_start_median_ms"], a["flutter"]["warm_start_median_ms"], f"(+{int(round(a['flutter']['cold_start_median_ms'] - best_a))} ms)", "warm", False),
+        ("kmp_compose", a["kmp"]["cold_ready_median_ms"], a["kmp"]["warm_start_median_ms"], "", "warm", True),
+        ("rn_bare", a["rn_bare"]["cold_ready_median_ms"], a["rn_bare"]["warm_start_median_ms"], f"(+{int(round(a['rn_bare']['cold_ready_median_ms'] - best_a))} ms)", "warm", False),
+        ("rn_expo", a["rn_expo"]["cold_ready_median_ms"], a["rn_expo"]["warm_start_median_ms"], f"(+{int(round(a['rn_expo']['cold_ready_median_ms'] - best_a))} ms)", "warm", False),
+        ("flutter", a["flutter"]["cold_ready_median_ms"], a["flutter"]["warm_start_median_ms"], f"(+{int(round(a['flutter']['cold_ready_median_ms'] - best_a))} ms)", "warm", False),
     ]
     draw_hbar_card(
         lines, 24, 90, 506, 381,
-        "Android Cold vs. Warm Start (ms)",
-        "5 cold runs, 3 warm runs · delta vs. fastest cold start",
-        android_items, 480.0, "ms", platform_icon="android", grouped=True,
-        legend=[("Cold Start (5-run med)", "1.0"), ("Warm Start (3-run med)", "0.45")],
+        "Android Cold Ready vs. Warm Start (ms)",
+        "Pixel 6 (10 cold, 5 warm interleaved) · delta vs. fastest",
+        android_items, 320.0, "ms", platform_icon="android", grouped=True,
+        legend=[("Cold Ready (10-run med)", "1.0"), ("Warm Start (5-run med)", "0.45")],
         label_w=160, right_pad=122,
     )
 
@@ -556,7 +556,7 @@ def make_cpu_timeline_svg(data):
         lines.append(f'  <text x="{gx:.1f}" y="{bot_grid_y + 15}" text-anchor="middle" font-family="{FONT}" font-size="10.5" fill="{TEXT_MUTED}">{gv}</text>')
 
     render_icon(lines, "android", bx, ly + 55, size=14)
-    lines.append(f'  <text x="{bx + 18}" y="{ly + 66}" font-family="{FONT}" font-size="10.5" font-weight="700" fill="{TEXT_SECONDARY}">ANDROID (100 ms to 840 ms)</text>')
+    lines.append(f'  <text x="{bx + 18}" y="{ly + 66}" font-family="{FONT}" font-size="10.5" font-weight="700" fill="{TEXT_SECONDARY}">ANDROID (75 ms to 690 ms)</text>')
     cy = ly + 77
     kmp_cpu = a["kmp"]["startup_cpu_ms"]
     for key in IOS_ORDER:
