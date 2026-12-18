@@ -12,8 +12,6 @@
 
 An apples-to-apples **Release build** benchmark comparing binary size, launch speed, CPU cost, and memory footprint across <img src="assets/icons/android.svg" width="15" height="15" alt="Android" /> **Android** and <img src="assets/icons/ios.svg" width="15" height="15" alt="iOS" /> **iOS** for a realistic lightweight utility / E2EE push-notification client.
 
-> **Scope:** This benchmark intentionally covers **cross-platform code-sharing stacks** only — standalone single-platform apps (pure Swift on iOS without KMP, or Android-only Kotlin without KMP) are omitted, with **KMP + SwiftUI / Compose** representing the shared-logic + native-UI baseline.
-
 Every chart, table, and legend follows the **same canonical stack order**:
 <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/swift.svg" width="14" height="14" alt="Swift" /> **KMP + SwiftUI** · <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> **KMP + Compose MP** · <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> **RN Bare** · <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> **RN Expo** · <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> **Flutter**
 
@@ -23,16 +21,20 @@ Every chart, table, and legend follows the **same canonical stack order**:
 
 ![Mobile Stack Benchmark Scorecard](charts/overview-scorecard.svg)
 
+- **Smallest binaries & lowest Android cost:** `KMP` produces a **1.26 MB** universal APK (**12.6×–17.1× smaller**), **53.6 MB** foreground PSS (**22.6 MB** background), and **75 ms** startup CPU on a physical Pixel 6. Paired with SwiftUI on iOS, `:cryptoCore` trims down to a **2.27 MB `.ipa`** and **14.7 MB** steady footprint.
+- **TTID vs. Time-to-Ready on Android:** `am start -W` reports nearly identical TTID for KMP (**114 ms**) and React Native (**120 ms**) because RN's native Activity paints before Hermes finishes booting. Measuring `PUSH_BENCH_OK` readiness shows **KMP + Compose** at **107 ms**, **RN Expo** at **173 ms**, **Flutter** at **208 ms**, and **RN Bare** at **282 ms**.
+- **GPU & Impeller memory cost on real silicon:** On the Pixel 6 (`Mali-G78`), Flutter's Impeller allocates **72.0 MB** in `Graphics` buffers alone (**133.5 MB** FG PSS). On 120Hz iOS, Impeller pushes `physical_footprint` to **116.1 MB** steady / **168.3 MB** peak while `KMP + Compose MP` (Skiko) peaks at **87.7 MB** at launch and settles at **34.6–39.0 MB**.
+
 ### <img src="assets/icons/android.svg" width="16" height="16" alt="Android" /> Android At a Glance (Physical Pixel 6 · Android 17 / API 37 · Mali-G78)
 
 | Stack | `arm64` APK | Universal APK | Foreground RAM (PSS) | Cold TTID / Ready | Warm Start | Startup CPU |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | <img src="assets/icons/kotlin.svg" width="15" height="15" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="15" height="15" alt="Compose" /> **KMP + Compose MP** | **1.26 MB** | **1.26 MB** | **53.6 MB** | **114 ms / 107 ms** | **44 ms** | **75 ms** |
-| <img src="assets/icons/react.svg" width="15" height="15" alt="React Native" /> **RN Bare** | 16.21 MB | 52.70 MB | 84.8 MB | 120 ms / 283 ms | **44 ms** | 380 ms |
+| <img src="assets/icons/react.svg" width="15" height="15" alt="React Native" /> **RN Bare** | 16.21 MB | 52.70 MB | 84.8 MB | 120 ms / 282 ms | **44 ms** | 380 ms |
 | <img src="assets/icons/react.svg" width="15" height="15" alt="React Native" /> <img src="assets/icons/expo.svg" width="15" height="15" alt="Expo" /> **RN Expo** | 21.51 MB | 67.43 MB | 89.8 MB | 120 ms / 173 ms | 45 ms | 450 ms |
 | <img src="assets/icons/flutter.svg" width="15" height="15" alt="Flutter" /> **Flutter** | 15.93 MB | 45.19 MB | 133.5 MB | 208 ms / 208 ms | 118 ms | 690 ms |
 
-### <img src="assets/icons/ios.svg" width="16" height="16" alt="iOS" /> iOS At a Glance
+### <img src="assets/icons/ios.svg" width="16" height="16" alt="iOS" /> iOS At a Glance (Physical iPhone 17 Pro · iOS 27.2.1)
 
 | Stack | `.ipa` Size | `.app` Size | Footprint (Steady / Peak) | Cold Launch | Startup CPU | 24 MB NSE Fit |
 | :--- | ---: | ---: | ---: | ---: | ---: | :---: |
@@ -42,15 +44,20 @@ Every chart, table, and legend follows the **same canonical stack order**:
 | <img src="assets/icons/react.svg" width="15" height="15" alt="React Native" /> <img src="assets/icons/expo.svg" width="15" height="15" alt="Expo" /> **RN Expo** | 9.76 MB | 32.23 MB | 17.2 MB / 17.9 MB | 400 ms | 134.1 ms | ❌ No JS NSE sharing |
 | <img src="assets/icons/flutter.svg" width="15" height="15" alt="Flutter" /> **Flutter** | 6.52 MB | 15.34 MB | 116.1 MB / 168.3 MB | 436 ms | 146.9 ms | ❌ Exceeds cap |
 
-- **Smallest binaries & Android footprint:** `KMP` produces a **1.26 MB** universal APK (**12.6×–17.1× smaller**) and **53.6 MB** Android RAM (**22.6 MB** background) with **75 ms** startup CPU on a physical Pixel 6. Paired with SwiftUI on iOS, `:cryptoCore` trims down to a **2.27 MB `.ipa`** and **14.7 MB** footprint.
-- **TTID (`am start -W`) vs. Time-to-Ready on Android:** `am start -W` reports nearly identical TTID for KMP (**114 ms**) and React Native (**120 ms**), because RN's native Activity paints before Hermes finishes booting. Measuring actual `PUSH_BENCH_OK` readiness exposes the gap: **KMP + Compose** is ready in **107 ms**, **RN Expo** in **173 ms**, **Flutter** in **208 ms**, and **RN Bare** in **283 ms** (RN Bare's ~110 ms gap vs. Expo comes from `react-native-keychain` hardware Keystore round-trips + `@notifee/react-native` Room DB setup vs. `expo-secure-store` + `expo-notifications`; `Ready` measures from `ActivityTaskManager: START u0` so it excludes ~7 ms of pre-`START` intent dispatch included in `TotalTime`).
-- **GPU & Impeller memory cost on real hardware:** On the Pixel 6's Mali-G78 GPU, Flutter (`3.50.1`, Impeller) allocates **72.0 MB** in `Graphics` buffers alone (**133.5 MB** foreground PSS vs. **53.6 MB** for KMP). On 120Hz iOS, Impeller pushes `physical_footprint` to **116.1 MB** steady / **168.3 MB** peak while `KMP + Compose MP` (Skiko) spikes to **87.7 MB** at launch and settles at **34.6–39.0 MB**.
+---
+
+## Methodology & Caveats
+
+- **Physical hardware & release parity:** Tested on a physical **Pixel 6** (`oriole`, Android 17 / API 37, 8 GB RAM, `Mali-G78`) and **iPhone 17 Pro** (iOS 27.2.1). Every app builds in full Release mode (`R8 + shrinkResources` on Android; `-O` AOT / Hermes on iOS).
+- **Interleaved Android runs & clean idle sampling:** After an unmeasured warmup and `cmd package compile -m speed-profile -f`, Android runs are interleaved round-robin across all 4 stacks (10 cold starts, 5 warm starts, and 2 CPU/RAM passes) to prevent thermal bias. `dumpsys meminfo` runs *outside* the 10 s idle CPU windows so Binder heap scans don't inflate idle CPU.
+- **TTID vs. Time-to-Ready (`PUSH_BENCH_OK`):** Cold `TTID` uses `am start -W TotalTime` (Android) and `xctrace App Launch` Initial Frame Rendering (iOS). Android `Ready` measures `logcat -v epoch` from `ActivityTaskManager: START u0` to `PUSH_BENCH_OK` (excluding ~7 ms of pre-`START` intent dispatch included in `TotalTime`). RN Bare's ~110 ms `Ready` gap vs. Expo comes from `react-native-keychain` hardware Keystore round-trips + `@notifee/react-native` Room DB setup vs. `expo-secure-store` + `expo-notifications`.
+- **Scope:** Intentionally evaluates **cross-platform code-sharing stacks** on a lean 4-subsystem utility app without custom hand-authored Baseline Profiles. Standalone single-platform apps (pure Swift without KMP, or Android-only Kotlin) are omitted, with **KMP + SwiftUI / Compose** representing the shared-logic + native-UI baseline.
 
 ---
 
 ## The Benchmark App (Real Workload, Not "Hello World")
 
-Every app compiles under full Release optimizations (**R8 + resource shrinking** on Android; **AOT / Hermes / Xcode `-O` Release** on iOS) and **executes all 4 subsystems on startup**, logging `PUSH_BENCH_OK` so dead-code elimination cannot strip dependencies away:
+Every app executes all 4 subsystems on startup and logs `PUSH_BENCH_OK` so dead-code elimination cannot strip dependencies away:
 
 | Subsystem | Exercised on Startup | What Gets Linked Into the Release Binary |
 | :--- | :--- | :--- |
@@ -131,7 +138,7 @@ Every app compiles under full Release optimizations (**R8 + resource shrinking**
 | Metric | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> KMP + Compose MP | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> RN Bare | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> RN Expo | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> Flutter |
 | :--- | ---: | ---: | ---: | ---: |
 | **Cold TTID *(10-run median)*** | **114 ms** | 120 ms | 120 ms | 208 ms |
-| **Cold Ready *(10-run median, `PUSH_BENCH_OK`)*** | **107 ms** | 283 ms | 173 ms | 208 ms |
+| **Cold Ready *(10-run median, `PUSH_BENCH_OK`)*** | **107 ms** | 282 ms | 173 ms | 208 ms |
 | **Warm Start *(5-run median)*** | **44 ms** | **44 ms** | 45 ms | 118 ms |
 
 ### <img src="assets/icons/ios.svg" width="16" height="16" alt="iOS" /> iOS (`xctrace App Launch`, 3-run medians on iPhone 17 Pro)
@@ -171,23 +178,22 @@ Every app compiles under full Release optimizations (**R8 + resource shrinking**
 | :--- | :--- | :--- |
 | **Lean E2EE / push utility + iOS Notification Service Extension** | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/swift.svg" width="14" height="14" alt="Swift" /> **KMP + SwiftUI** *(with Compose on Android)* | **1.26 MB / 53.6 MB** Android + **2.27 MB / 14.7 MB** iOS, sharing the exact same Kotlin `:cryptoCore` module inside the iOS NSE. |
 | **100% shared UI with native Android efficiency** | <img src="assets/icons/kotlin.svg" width="14" height="14" alt="Kotlin" /> <img src="assets/icons/compose.svg" width="14" height="14" alt="Compose" /> **KMP + Compose MP** | Fastest Android cold readiness (**107 ms**), lowest Android RAM & CPU (**53.6 MB / 75 ms**), reasonable **39.0 MB** steady iOS footprint, and `:cryptoCore` still shares into an NSE. |
-| **Lowest iOS memory + fast launch without writing SwiftUI** | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> **RN Bare** *(or* <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> **Expo***)* | Native UIKit views under Fabric keep iOS footprint at **14.5 MB** (`RN Bare`) and iOS launch at **386 ms**. On Android, Time-to-Ready lags TTID (`173 ms` Expo / `283 ms` Bare) and Fabric/Choreographer ticks ~`6–7.5%` foreground idle CPU on Pixel 6 (`0.0–0.1%` in background). Requires Swift/Obj-C for an iOS NSE and manual `RoomDatabase` ProGuard keep rules under R8 on Android (`@notifee/react-native`). |
+| **Lowest iOS memory + fast launch without writing SwiftUI** | <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> **RN Bare** *(or* <img src="assets/icons/react.svg" width="14" height="14" alt="React Native" /> <img src="assets/icons/expo.svg" width="14" height="14" alt="Expo" /> **Expo***)* | Native UIKit views under Fabric keep iOS footprint at **14.5 MB** (`RN Bare`) and iOS launch at **386 ms**. On Android, Time-to-Ready lags TTID (`173 ms` Expo / `282 ms` Bare) and Fabric/Choreographer ticks ~`6–7.5%` foreground idle CPU on Pixel 6 (`0.0–0.1%` in background). Requires Swift/Obj-C for an iOS NSE and manual `RoomDatabase` ProGuard keep rules under R8 on Android (`@notifee/react-native`). |
 | **Heavy custom 2D canvas / animation-driven UIs** | <img src="assets/icons/flutter.svg" width="14" height="14" alt="Flutter" /> **Flutter** | Deterministic cross-platform pixel rendering, but **9.2×** Android startup CPU (`690 ms`), **72 MB** Mali-G78 `Graphics` buffers (**133.5 MB** FG PSS), and **116 MB** steady / **168 MB** peak iOS GPU surface footprint make it a poor fit for lean background/utility apps. |
 
 ---
 
-## Test Environment & Exact Versions
+## Test Environment, Versions & Reproduction
 
-**Benchmark Date:** December 18, 2026 (`2026-12-18` Android on Pixel 6; `2026-12-05` iOS on iPhone 17 Pro)
-
-### Target Runtime Environments
+**Benchmark Dates:** December 18, 2026 (`2026-12-18` Android on Pixel 6) · December 5, 2026 (`2026-12-05` iOS on iPhone 17 Pro)
 
 | Platform | Device Configuration | Profiling Tools |
 | :--- | :--- | :--- |
 | <img src="assets/icons/android.svg" width="15" height="15" alt="Android" /> **Android** | Physical Pixel 6 (`oriole`, Android 17 / `API 37` `arm64-v8a`, **8 GB RAM**, `Mali-G78`) | Interleaved 10 cold / 5 warm runs after `ART speed-profile` compile; `am start -W` TTID, `logcat -v epoch` `PUSH_BENCH_OK` Time-to-Ready, `/proc/<pid>/stat`, `adb shell dumpsys meminfo` |
 | <img src="assets/icons/ios.svg" width="15" height="15" alt="iOS" /> **iOS** | Physical iPhone 17 Pro (`arm64`, **iOS `27.2.1`**) | `xcrun devicectl`, `xcrun xctrace` (`App Launch` 3 runs, `Activity Monitor` 12s live) |
 
-### Frameworks & Dependencies
+<details>
+<summary><strong>Frameworks & Dependencies</strong></summary>
 
 | Stack | Runtime / Compiler | Key Libraries |
 | :--- | :--- | :--- |
@@ -197,7 +203,10 @@ Every app compiles under full Release optimizations (**R8 + resource shrinking**
 | <img src="assets/icons/react.svg" width="15" height="15" alt="React Native" /> <img src="assets/icons/expo.svg" width="15" height="15" alt="Expo" /> **RN Expo** (`apps/rn-expo`) | Expo SDK `58` (`58.1.1`), React Native `0.88.1`, React `19.3.0`, Hermes `260318099.0.5`, New Architecture (Fabric) | `@noble/ciphers` `2.4.0`, `expo-crypto` `58.0.9`, `expo-secure-store` `58.0.3`, `expo-notifications` `58.1.11` |
 | <img src="assets/icons/flutter.svg" width="15" height="15" alt="Flutter" /> **Flutter** (`apps/flutter`) | Flutter `3.50.1` (`stable`, rev `ae9b586f34`), Dart `3.14.0`, **Impeller** | `material_ui` `1.12.0`, `cryptography` `2.9.0`, `cryptography_flutter` `2.3.4`, `http` `1.6.0`, `web_socket_channel` `3.0.3`, `flutter_secure_storage` `11.2.0`, `flutter_local_notifications` `23.0.4`, `desugar_jdk_libs` `2.1.5` |
 
-### Build Toolchains
+</details>
+
+<details>
+<summary><strong>Build Toolchains</strong></summary>
 
 | Tool | Exact Version |
 | :--- | :--- |
@@ -210,9 +219,10 @@ Every app compiles under full Release optimizations (**R8 + resource shrinking**
 | **Android Gradle Plugin (AGP)** | `9.3.1` |
 | **Node.js / npm** | Node.js `26.14.0` / npm `11.21.3` |
 
----
+</details>
 
-## Repository Structure
+<details>
+<summary><strong>Repository Structure & Reproducing Locally</strong></summary>
 
 ```text
 mobile-stack-benchmark/
@@ -227,11 +237,7 @@ mobile-stack-benchmark/
 └── scripts/                 # Reproducible size, Android/iOS benchmark, and chart scripts
 ```
 
----
-
-## Reproducing Locally
-
-### <img src="assets/icons/android.svg" width="15" height="15" alt="Android" /> Android Release APKs
+#### Android Release APKs
 
 ```bash
 # 1. KMP + Compose MP
@@ -246,11 +252,11 @@ mobile-stack-benchmark/
 # 4. Flutter
 (cd apps/flutter && flutter pub get && flutter build apk --release --split-per-abi)
 
-# Benchmark connected device / emulator
+# Benchmark connected device
 python3 scripts/bench_android.py --serial <ANDROID_SERIAL> --install --cold-runs 10 --warm-runs 5
 ```
 
-### <img src="assets/icons/ios.svg" width="15" height="15" alt="iOS" /> iOS Release `arm64` Builds
+#### iOS Release `arm64` Builds
 
 ```bash
 # 1. KMP frameworks & Xcode projects
@@ -272,3 +278,5 @@ python3 scripts/measure_sizes.py
 python3 scripts/bench_ios.py --device <IOS_DEVICE_UDID>
 python3 scripts/generate_charts.py
 ```
+
+</details>
